@@ -5,7 +5,7 @@ Source for [isquared.dev](https://isquared.dev), the static one-page site of The
 ## Structure
 
 - `index.html` — the page (styles are inline)
-- `timeline/index.html` — the project timeline page (styles are inline)
+- `timeline/index.html` — the project timeline, served at `/timeline/`
 - `img/infie.webp` — Infie artwork referenced by the page
 
 ## Preview locally

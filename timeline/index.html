@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="The iSquared Project is building an AI-native IDE and an ecosystem of surfaces and agents. Planning phase. Feedback welcome.">
+  <meta name="description" content="A public timeline of The iSquared Project, from September 2025 through the December 2026 planning phase.">
   <title>Timeline · The iSquared Project</title>
   <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="%23abefa3"/><path d="M9.2 20c0-3.15 2.35-5.7 5.25-5.7 2.15 0 3.55 1.2 5.55 4.1 2-2.9 3.4-4.1 5.55-4.1 2.9 0 5.25 2.55 5.25 5.7s-2.35 5.7-5.25 5.7c-2.15 0-3.55-1.2-5.55-4.1-2 2.9-3.4 4.1-5.55 4.1-2.9 0-5.25-2.55-5.25-5.7z" fill="none" stroke="%230a0814" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -387,34 +387,125 @@
       }
       .org-name { display: none; }
     }
-  
-    .back{font-family:var(--i2-font-display);font-weight:700;text-decoration:none;font-size:.95rem}
-    .tl-hero h1{font-family:var(--i2-font-display);font-weight:700;color:var(--i2-white);font-size:clamp(2rem,4.6vw,2.7rem);line-height:1.15;margin:2rem 0 .75rem}
-    .tl-hero .lede{color:var(--i2-text-muted);font-size:1.1rem;margin:0 0 2rem}
-    ol.tl{list-style:none;margin:0;padding:0;counter-reset:rec}
-    .rec{position:relative;display:grid;grid-template-columns:2.4rem 1fr;gap:1rem;padding:0 0 1.6rem}
-    .rec::before{counter-increment:rec;content:counter(rec);font-family:var(--i2-font-display);font-weight:700;color:var(--i2-mint);text-align:right;padding-top:.05rem}
-    .rec .body{border-left:2px solid #2a2f36;padding-left:1.1rem}
-    .rec h3{margin:0 0 .25rem;font-size:1.05rem;color:var(--i2-white);font-family:var(--i2-font-display)}
-    .rec p{margin:0;color:var(--i2-text-muted)}
-    .rec .links{margin-top:.35rem;font-size:.9rem;display:flex;flex-wrap:wrap;gap:.25rem .9rem}
-    .now{margin:.5rem 0 2rem;padding:1.1rem 1.25rem;border-radius:var(--i2-radius-xl);background:linear-gradient(90deg,rgba(171,239,163,.16),rgba(45,212,191,.08));border:1px solid var(--i2-mint)}
-    .now strong{display:inline-block;font-family:var(--i2-font-display);font-size:1.35rem;color:var(--i2-mint);letter-spacing:.02em}
-    .now p{margin:.35rem 0 0}
-    .rec.planned .body{border-left:2px dashed var(--infie-silver);opacity:.8}
-    .rec.planned::before{color:var(--infie-silver)}
-    .rec.planned h3{color:var(--i2-text)}
-    .ptag{display:inline-block;font-size:.72rem;font-weight:700;padding:.05rem .55rem;margin-left:.4rem;border:1px dashed var(--infie-silver);color:var(--infie-silver);border-radius:var(--i2-radius-pill);vertical-align:middle;font-family:var(--i2-font-ui)}
-    .note{color:var(--i2-text-muted);font-size:.92rem;border-left:3px solid var(--infie-teal);padding:.4rem .9rem;margin:0 0 2.5rem}
-    .tl-footer{padding:2rem 0;color:var(--i2-text-muted);font-size:.9rem;border-top:1px solid #1f2329;margin-top:2rem}
-    @media (max-width:520px){.rec{grid-template-columns:1.6rem 1fr;gap:.6rem}.rec .body{padding-left:.8rem}}
-</style>
+
+
+    a.logo { color: inherit; text-decoration: none; }
+    a.logo:hover { color: inherit; }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem 1rem;
+      flex-wrap: wrap;
+    }
+    .site-nav a {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .site-nav a[aria-current="page"] { color: var(--i2-white); }
+
+    .timeline { counter-reset: rec; margin-top: 1.75rem; }
+    ol.records {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .records > li {
+      display: grid;
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      column-gap: 0.85rem;
+    }
+    .records > li::before {
+      counter-increment: rec;
+      content: counter(rec);
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      color: var(--i2-mint);
+      text-align: right;
+      line-height: 1.35;
+      padding-top: 0.12rem;
+    }
+    .records > li .body {
+      border-left: 2px solid rgba(171, 239, 163, 0.45);
+      padding: 0 0 1.35rem 1.05rem;
+      min-width: 0;
+    }
+    .records > li:last-child .body { padding-bottom: 0.35rem; }
+    .records h3 {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--i2-white);
+      margin: 0 0 0.2rem;
+      line-height: 1.35;
+    }
+    .records p {
+      margin: 0;
+      color: var(--i2-text-muted);
+      font-size: 0.98rem;
+    }
+    .records .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.9rem;
+      margin-top: 0.35rem;
+      font-size: 0.92rem;
+    }
+    .records > li.planned::before { color: var(--infie-silver); }
+    .records > li.planned .body {
+      border-left-style: dashed;
+      border-left-color: rgba(203, 213, 225, 0.7);
+    }
+    .records > li.planned h3 { color: var(--i2-text); }
+    .records > li.planned p { color: var(--i2-secondary); }
+    .records .tag {
+      margin: 0 0.5rem 0 0;
+      vertical-align: 0.12em;
+    }
+
+    .now {
+      margin: 0.35rem 0 1.4rem;
+      background: var(--i2-mint);
+      color: var(--i2-mint-ink);
+      border-radius: var(--i2-radius);
+      padding: 0.9rem 1.1rem;
+    }
+    .now strong {
+      display: block;
+      font-family: var(--i2-font-display);
+      font-size: clamp(1.25rem, 2.4vw, 1.45rem);
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--i2-mint-ink);
+      margin-bottom: 0.25rem;
+    }
+    .now p {
+      margin: 0;
+      color: var(--i2-mint-ink);
+      font-weight: 500;
+    }
+    .plan-caveat {
+      margin: 1.15rem 0 0;
+      color: var(--i2-text-muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 720px) {
+      .records > li {
+        grid-template-columns: 1.55rem minmax(0, 1fr);
+        column-gap: 0.55rem;
+      }
+      .records > li .body { padding-left: 0.75rem; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap bar">
-      <div class="logo">
+      <a class="logo" href="../index.html">
         <span class="i2-mark">
           <span class="i2-tile" aria-hidden="true">
             <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" focusable="false">
@@ -427,39 +518,197 @@
         <span class="org-name">
           <strong>The iSquared Project</strong>
         </span>
-      </div>
-      <a class="back" href="/">← Home</a>
+      </a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="./" aria-current="page">Timeline</a>
+        <span class="phase">Planning phase</span>
+      </nav>
     </div>
   </header>
-  <main id="main"><div class="wrap"><div class="prose">
-    <div class="tl-hero"><h1>Timeline</h1>
-    <p class="lede">The iSquared Project is about a year in the making: from one reusable Expo template in September 2025 to an open, public-benefit effort planned in public today.</p></div>
-    <ol class="tl">
-<li class="rec"><div class="body"><h3>September 2025: expo-super-template</h3><p>David's first attempt at reusable code after rebuilding the same things over and over (Supabase auth, onboarding screens, navigation), so the knowledge of integrations that worked stopped going to waste.</p><div class="links"><a href="https://github.com/DavidJGrimsley/expo-super-template">expo-super-template</a></div></div></li>
-<li class="rec"><div class="body"><h3>December 2025: mrdj-app-mcp</h3><p>The next step: reusing that knowledge with agentic coding. An MCP server gave AI tools David's Expo guidance, with a project/ folder as project memory, and became the base of MrDJ's Dev Suite. Sibling knowledge servers followed in January 2026.</p><div class="links"><a href="https://github.com/DavidJGrimsley/mrdj-app-mcp">mrdj-app-mcp</a></div></div></li>
-<li class="rec"><div class="body"><h3>March 2026: quantum-api</h3><p>A public, open-source Qiskit-based API, later used in games and educational demos and the starting point for iSquared's quantum research direction.</p><div class="links"><a href="https://github.com/DavidJGrimsley/quantum-api">quantum-api</a></div></div></li>
-<li class="rec"><div class="body"><h3>Spring 2026: The doctor, a host, and the IDE idea</h3><p>David set out to build a Vercel/Netlify-style host for dynamic Expo web apps; its small “doctor” grew into MrDJ's Dev Suite (MDS), which also showed his ability when applying to Expo. While filming the MDS video he asked: if I'm typing the same commands and prompts again, why can't they be buttons? The IDE started as that afterthought.</p></div></li>
-<li class="rec"><div class="body"><h3>May 2026: MrDJ's Dev Suite ships its foundation</h3><p>The open-source MDS monorepo (MPL-2.0) delivered doctor checks, a CLI, a knowledge package, agent skills, an MCP server, agent bundles and create-expo-super-stack (CESS), published to npm and dogfooded on real apps.</p><div class="links"><a href="https://github.com/DavidJGrimsley/mrdj-dev-suite">mrdj-dev-suite</a></div></div></li>
-<li class="rec"><div class="body"><h3>May 2026: Project memory at the center</h3><p>Decided that a project folder (info, todo, style, guidelines) should hold durable memory, so developers stop re-explaining their app to AI.</p></div></li>
-<li class="rec"><div class="body"><h3>July 2026: Free for open source</h3><p>The goal became an agentic IDE free for open-source developers who give back knowledge, funded by grants, with a low-cost path toward a nonprofit. That is Infinite Intelligence: take the knowledge other people shared freely, apply it, and package it for others to use.</p></div></li>
-<li class="rec"><div class="body"><h3>August 2026: MDS becomes i²</h3><p>Local models and Infie as coordinator; i² defined as a general IDE for any project. Separate project-control repositories were introduced to hold each project's memory beside its code.</p></div></li>
-<li class="rec"><div class="body"><h3>September 2026: The IDE and its ecosystem</h3><p>Knowledge contribution confirmed as core to i². Games as IDE widgets with a future SDK and marketplace, educational quantum games, MPL-2.0 licensing, and an architecture that considered Code-OSS and the Cline SDK.</p></div></li>
-<li class="rec"><div class="body"><h3>October 2026: Infie and the experience</h3><p>Infie defined as a small, smoky teal infinity symbol who can shapeshift. Levels, tutorials, and controller-only and voice-only use became requirements, and the interactive IDE prototype and Infie tutorial took shape.</p><div class="links"><a href="https://github.com/DavidJGrimsley/mrdj-dev-suite/tree/main/apps/i2-ide-prototype">i2-ide-prototype</a></div></div></li>
-<li class="rec"><div class="body"><h3>November 2026: Jenny and Exact</h3><p>Jenny introduced as the guide for generating new projects, with Expo's Exact as the default framework for new projects.</p></div></li>
-<li class="rec"><div class="body"><h3>November 2026: Exploring the stack and VR</h3><p>Explored keeping workspaces in sync for people who don't use Git, sharper VR interfaces on Meta Quest, and IDE stack options including Zed, Exact and Rust.</p></div></li>
-<li class="rec"><div class="body"><h3>December 2026: The organization begins</h3><p>The iSquared-dev GitHub organization was created and executive operations were set up with an AI Chief of Staff, separate from Infie. isquared.dev was registered and the Meta Quest companion moved forward.</p><div class="links"><a href="https://github.com/iSquared-dev">iSquared-dev</a></div></div></li>
-<li class="rec"><div class="body"><h3>December 2026: Plan first, in public</h3><p>Published “The iSquared Project: Tentative Plan v0.1” for feedback, reconciled the ChatGPT project history with current plans, created this website's repository, and added quantum and shared-memory research ideas.</p><div class="links"><a href="https://github.com/iSquared-dev/roadmap">roadmap</a><a href="https://github.com/iSquared-dev/website">website</a></div></div></li>
-    </ol>
-    <div class="now" role="note"><strong>NOW, December 2026</strong><p>Planning phase. MDS is the shipped open-source foundation; an IDE prototype and a Meta Quest companion exist in early form; Plan v0.1 is open for feedback.</p></div>
-    <ol class="tl" start="15" style="counter-reset:rec 14">
-<li class="rec planned"><div class="body"><h3>December 2026: Feedback on Plan v0.1 <span class="ptag">Planned</span></h3><p>Collect expert and peer feedback on the tentative plan.</p></div></li>
-<li class="rec planned"><div class="body"><h3>January 2027: Foundation <span class="ptag">Planned</span></h3><p>Final stack decision, completion form schema v0, guided and complete mode spec, first skills pack, license and contributor docs.</p></div></li>
-<li class="rec planned"><div class="body"><h3>February to March 2027: Prove the seams <span class="ptag">Planned</span></h3><p>Infie as an MCP server and ACP agent, a second harness, and the first end-to-end guided session.</p></div></li>
-<li class="rec planned"><div class="body"><h3>Spring 2027: Closed beta <span class="ptag">Planned</span></h3><p>A closed beta with a small tester group.</p></div></li>
-<li class="rec planned"><div class="body"><h3>Mid-2027: Public beta <span class="ptag">Planned</span></h3><p>Public beta with the completion-form free tier, subject to funding and legal review.</p></div></li>
-    </ol>
-    <p class="note">Planned items are proposals drawn from the <a href="https://github.com/iSquared-dev/roadmap">tentative plan</a>, not commitments. Dates and scope will change as feedback, funding and the core team shape the work.</p>
-  </div></div></main>
-  <footer class="tl-footer"><div class="wrap"><p>The iSquared Project · <a href="/">isquared.dev</a> · Planning phase.</p></div></footer>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="prose">
+        <h1>Timeline</h1>
+        <p class="lede">iSquared didn’t start this morning. It’s about a year of reusing what worked, and packaging knowledge people shared freely so others can use it. That’s the Infinite Intelligence in i².</p>
+      </div>
+
+      <div class="timeline">
+        <ol class="records">
+          <li>
+            <div class="body">
+              <h3>September 2025 — expo-super-template</h3>
+              <p>David’s first attempt at reusable code, after repeating the same integrations (Supabase, onboarding screens, and similar pieces) before agentic coding, so the knowledge of a successful integration was not wasted.</p>
+              <div class="links"><a href="https://github.com/DavidJGrimsley/expo-super-template">expo-super-template</a></div>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>December 2025 — mrdj-app-mcp</h3>
+              <p>The next step: reusing knowledge with agentic coding, and the base for MrDJ’s Dev Suite.</p>
+              <div class="links"><a href="https://github.com/DavidJGrimsley/mrdj-app-mcp">mrdj-app-mcp</a></div>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>January 2026 — More knowledge servers</h3>
+              <p>Sibling MCP servers and a registry for other domains (mrdj-pokemon-mcp, mrdj-fne-mcp, and mrdj-registry), extending the same pattern of packaging what was learned.</p>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>March 2026 — quantum-api</h3>
+              <p>A public, open-source Qiskit-based API, later used in games and educational demos, and a starting point for iSquared’s quantum research direction.</p>
+              <div class="links"><a href="https://github.com/DavidJGrimsley/quantum-api">quantum-api</a></div>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>May 2026 — MrDJ’s Dev Suite</h3>
+              <p>The real goal was an alternative to Vercel and Netlify for hosting dynamic Expo web apps, with a small doctor that checks an app will survive production. That doctor and its tools grew into MDS. David also built it while applying to Expo, which was building an agent. The IDE idea came while recording an MDS demo: if the same commands and prompts kept being typed, why couldn’t they be buttons? The open-source repository was created in May 2026 under MPL-2.0.</p>
+              <div class="links"><a href="https://github.com/DavidJGrimsley/mrdj-dev-suite">mrdj-dev-suite</a></div>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>May 2026 — Project memory at the center</h3>
+              <p>Decided that a project folder (info, todo, style, guidelines) should hold durable memory, so developers stop re-explaining their app to AI.</p>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>May–June 2026 — MDS foundation delivered</h3>
+              <p>Doctor checks, a CLI, a knowledge package, agent skills, an MCP server, agent bundles for Codex, Claude Code, and VS Code, and create-expo-super-stack. Published to npm and dogfooded on real apps.</p>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>July 2026 — Free for open source</h3>
+              <p>The goal became an agentic IDE free for open-source developers who give knowledge back, funded by grants, with a low-cost path toward a nonprofit.</p>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>August 2026 — MDS becomes i²</h3>
+              <p>A reusable auth and onboarding library was dogfooded on Time2Pay. Local models and Infie as coordinator came in, and i² was defined as a general IDE for any project.</p>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>August 2026 — Project-control repositories</h3>
+              <p>Separate project-memory repositories were introduced beside the code.</p>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>September 2026 — IDE and ecosystem design</h3>
+              <p>Games as IDE widgets that Infie can pause, with a future games SDK and marketplace. Knowledge contribution was confirmed as core to i². MDS remained licensed under MPL-2.0.</p>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>September 2026 — Quantum games</h3>
+              <p>Educational quantum games and demos built on the quantum API, including guess-the-qubit, qrng-unity-demo, and Quasicombo.</p>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>October 2026 — Infie and the experience</h3>
+              <p>Infie was defined as a small, smoky teal infinity symbol who can shapeshift. Levels, tutorials, and controller-only and voice-only interaction became requirements. An interactive IDE prototype and an Infie onboarding tutorial were developed, and xr-showcase was built for the ViroReact hackathon.</p>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>November 2026 — Jenny and Exact</h3>
+              <p>Jenny was introduced as the guide for generating new projects, with Expo’s Exact as the default framework. Experimemo Exact was built as a test app.</p>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>November 2026 — Stack and VR</h3>
+              <p>Work looked at keeping workspaces in sync for people who don’t use Git, sharper VR interfaces on Meta Quest, and IDE stack options including Zed, Exact, and Rust.</p>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>December 2026 — The iSquared-dev organization</h3>
+              <p>The iSquared-dev GitHub organization was created.</p>
+              <div class="links"><a href="https://github.com/iSquared-dev">iSquared-dev</a></div>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>December 2026 — isquared.dev</h3>
+              <p>The isquared.dev domain was registered, and a Meta Quest companion for i² moved forward.</p>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>December 2026 — Plan v0.1, in public</h3>
+              <p>The project decided to finish a solid plan before writing more code. “The iSquared Project: Tentative Plan v0.1” was published for feedback, project email went live, and this website’s repository was created.</p>
+              <div class="links"><a href="https://github.com/iSquared-dev/roadmap">roadmap</a></div>
+            </div>
+          </li>
+          <li>
+            <div class="body">
+              <h3>December 2026 — Research ideas in the plan</h3>
+              <p>The public plan adds two ideas only: a careful quantum research direction (classical first, compared in tandem, adopted only where it helps) and a shared AI memory hub.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="now">
+          <strong>NOW, December 2026</strong>
+          <p>Planning phase. MDS is the shipped open-source foundation. An IDE prototype and a Meta Quest companion exist in early form. Plan v0.1 is open for feedback.</p>
+        </div>
+
+        <ol class="records">
+          <li class="planned">
+            <div class="body">
+              <h3><span class="tag tag-silver">Planned</span>December 2026 — Feedback on Plan v0.1</h3>
+              <p>Proposed: collect expert and peer feedback on Plan v0.1, alongside the one-page site.</p>
+            </div>
+          </li>
+          <li class="planned">
+            <div class="body">
+              <h3><span class="tag tag-silver">Planned</span>December 2026 – January 2027 — First outreach</h3>
+              <p>Inferred from current plans: first outreach and funding applications from @isquared.dev, each with David’s approval. Not started.</p>
+            </div>
+          </li>
+          <li class="planned">
+            <div class="body">
+              <h3><span class="tag tag-silver">Planned</span>January 2027 — Foundation</h3>
+              <p>Proposed: a final stack decision, a completion-form schema, guided and complete mode specs, a first skills pack, and license and contributor docs.</p>
+            </div>
+          </li>
+          <li class="planned">
+            <div class="body">
+              <h3><span class="tag tag-silver">Planned</span>February–March 2027 — Prove the seams</h3>
+              <p>Proposed: Infie as an MCP server and ACP agent, a second harness, a first end-to-end guided session, and a first personal-assistant bridge demo.</p>
+            </div>
+          </li>
+          <li class="planned">
+            <div class="body">
+              <h3><span class="tag tag-silver">Planned</span>Spring 2027 — Closed beta</h3>
+              <p>Proposed: a closed beta with a small tester group.</p>
+            </div>
+          </li>
+          <li class="planned">
+            <div class="body">
+              <h3><span class="tag tag-silver">Planned</span>Mid-2027 — Public beta</h3>
+              <p>Proposed: a public beta with a completion-form free tier, subject to funding and legal review.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <p class="plan-caveat">Planned items are proposals drawn from the <a href="https://github.com/iSquared-dev/roadmap">tentative plan</a>. They are not commitments.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>The iSquared Project · <a href="../index.html">isquared.dev</a> · Timeline · Planning phase.</p>
+    </div>
+  </footer>
 </body>
 </html>
