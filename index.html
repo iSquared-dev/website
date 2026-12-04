@@ -165,22 +165,6 @@
       padding: 0.35rem 0.75rem;
     }
 
-    a.logo { color: inherit; text-decoration: none; }
-    a.logo:hover { color: inherit; }
-    .site-nav {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem 1rem;
-      flex-wrap: wrap;
-    }
-    .site-nav a {
-      font-family: var(--i2-font-display);
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-decoration: none;
-    }
-    .site-nav a[aria-current="page"] { color: var(--i2-white); }
-
     main { padding: 0.85rem 0 2rem; }
 
     h1, h2 {
@@ -409,7 +393,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap bar">
-      <a class="logo" href="./">
+      <div class="logo">
         <span class="i2-mark">
           <span class="i2-tile" aria-hidden="true">
             <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" focusable="false">
@@ -422,11 +406,8 @@
         <span class="org-name">
           <strong>The iSquared Project</strong>
         </span>
-      </a>
-      <nav class="site-nav" aria-label="Site">
-        <a href="timeline/">Timeline</a>
-        <span class="phase">Planning phase</span>
-      </nav>
+      </div>
+      <span class="phase">Planning phase</span>
     </div>
   </header>
 
