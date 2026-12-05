@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="The iSquared Project is building an AI-native IDE and an ecosystem of surfaces and agents. Planning phase. Feedback welcome.">
+  <title>The iSquared Project</title>
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="%23abefa3"/><path d="M9.2 20c0-3.15 2.35-5.7 5.25-5.7 2.15 0 3.55 1.2 5.55 4.1 2-2.9 3.4-4.1 5.55-4.1 2.9 0 5.25 2.55 5.25 5.7s-2.35 5.7-5.25 5.7c-2.15 0-3.55-1.2-5.55-4.1-2 2.9-3.4 4.1-5.55 4.1-2.9 0-5.25-2.55-5.25-5.7z" fill="none" stroke="%230a0814" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --i2-font-ui: "Rounded Mplus 1c", "M PLUS Rounded 1c", system-ui, sans-serif;
+      --i2-font-display: "Space Grotesk", system-ui, sans-serif;
+      --i2-radius: 0.625rem;
+      --i2-radius-sm: calc(var(--i2-radius) - 4px);
+      --i2-radius-xl: calc(var(--i2-radius) + 4px);
+      --i2-radius-pill: 999px;
+      --i2-wordmark-tracking: -0.03em;
+      --i2-mint: #abefa3;
+      --i2-mint-ink: #0a0814;
+      --i2-black: #000000;
+      --i2-navy: #0b131d;
+      --i2-glass: #0f0f14;
+      --i2-surface-deep: #1d1b20;
+      --i2-surface: #252323;
+      --i2-text: #e0e0e0;
+      --i2-text-muted: #c5c5c5;
+      --i2-secondary: #7b9ab5;
+      --i2-white: #ffffff;
+      --infie-teal: #2dd4bf;
+      --infie-teal-glow: #5eead4;
+      --infie-teal-shade: #06201d;
+      --infie-silver: #cbd5e1;
+      --color-bg: var(--i2-black);
+      --color-text: var(--i2-text);
+      --color-accent: var(--i2-mint);
+      --color-accent-ink: var(--i2-mint-ink);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--i2-font-ui);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--color-text);
+      background:
+        radial-gradient(ellipse 70% 42% at 8% -8%, rgba(171, 239, 163, 0.10), transparent 58%),
+        radial-gradient(ellipse 50% 36% at 100% 8%, rgba(11, 19, 29, 0.9), transparent 60%),
+        var(--color-bg);
+      min-height: 100vh;
+    }
+
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: -3.5rem;
+      background: var(--i2-mint);
+      color: var(--i2-mint-ink);
+      font-weight: 700;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--i2-radius-sm);
+      z-index: 20;
+      text-decoration: none;
+    }
+    .skip:focus { top: 0.75rem; }
+
+    a {
+      color: var(--i2-mint);
+      text-underline-offset: 0.18em;
+    }
+    a:hover { color: #c6f6bf; }
+    a:focus-visible, .skip:focus-visible, .plan-cta:focus-visible {
+      outline: 2px solid var(--i2-mint);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(60rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+    }
+    .prose { max-width: 42rem; }
+
+    header { padding: 1.25rem 0 0.35rem; }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .i2-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .i2-tile {
+      width: 2.5rem;
+      height: 2.5rem;
+      flex: 0 0 2.5rem;
+      display: block;
+    }
+    .i2-tile svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .wordmark {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 1.7rem;
+      letter-spacing: var(--i2-wordmark-tracking);
+      color: var(--i2-white);
+      line-height: 1;
+    }
+    .org-name {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
+      padding-left: 0.9rem;
+      border-left: 1px solid rgba(123, 154, 181, 0.35);
+    }
+    .org-name strong {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      color: var(--i2-text);
+    }
+
+    .phase {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--i2-mint-ink);
+      background: var(--i2-mint);
+      border-radius: var(--i2-radius-pill);
+      padding: 0.35rem 0.75rem;
+    }
+
+    main { padding: 0.85rem 0 2rem; }
+
+    h1, h2 {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--i2-white);
+    }
+    h1 {
+      font-size: clamp(2rem, 4.6vw, 2.7rem);
+      margin: 0 0 0.95rem;
+    }
+    h2 {
+      font-size: 1.3rem;
+      margin: 0 0 0.6rem;
+    }
+    p { margin: 0 0 1rem; }
+    .lede {
+      font-size: 1.06rem;
+      color: var(--i2-text);
+    }
+    .muted { color: var(--i2-text-muted); }
+
+    .surfaces {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin: 1.35rem 0 1.15rem;
+    }
+    .card {
+      background: rgba(15, 15, 20, 0.72);
+      border: 1px solid rgba(224, 224, 224, 0.08);
+      border-radius: var(--i2-radius);
+      padding: 0.95rem 1.05rem 1rem;
+    }
+    .card h3 {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.2rem;
+      color: var(--i2-white);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--i2-text-muted);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+      border-radius: var(--i2-radius-pill);
+      padding: 0.15rem 0.5rem;
+    }
+    .tag-mint { color: var(--i2-mint-ink); background: var(--i2-mint); }
+    .tag-teal { color: var(--infie-teal-shade); background: var(--infie-teal); }
+    .tag-silver { color: var(--i2-navy); background: var(--infie-silver); }
+
+    .plan-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.1rem;
+      margin: 0 0 0.15rem;
+    }
+    .plan-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--i2-mint);
+      color: var(--i2-mint-ink);
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      border-radius: var(--i2-radius);
+      padding: 0.6rem 0.95rem;
+    }
+    .plan-cta:hover { color: var(--i2-mint-ink); background: #c6f6bf; }
+    .plan-note {
+      margin: 0;
+      color: var(--i2-text-muted);
+      font-size: 0.95rem;
+    }
+
+    .infie {
+      margin-top: 1.85rem;
+      background:
+        radial-gradient(ellipse 70% 80% at 18% 45%, rgba(45, 212, 191, 0.14), transparent 62%),
+        rgba(15, 15, 20, 0.72);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      border-radius: var(--i2-radius-xl);
+      padding: 1.1rem 1.25rem 1.15rem;
+      display: grid;
+      grid-template-columns: minmax(8.5rem, 12.5rem) 1fr;
+      gap: 0.6rem 1.35rem;
+      align-items: center;
+    }
+    .infie-art {
+      position: relative;
+      margin: 0;
+      display: grid;
+      place-items: center;
+    }
+    .infie-art::before {
+      content: "";
+      position: absolute;
+      inset: 12% 8%;
+      background: radial-gradient(circle, rgba(94, 234, 212, 0.32), rgba(45, 212, 191, 0.08) 45%, transparent 70%);
+      filter: blur(18px);
+      pointer-events: none;
+    }
+    .infie-art img {
+      position: relative;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .infie h2 { color: var(--infie-teal-glow); }
+    .infie p:last-of-type { margin-bottom: 0; }
+    .modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.85rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .mode {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.40);
+      border-radius: var(--i2-radius);
+      padding: 0.5rem 0.7rem 0.55rem;
+      flex: 1 1 10rem;
+    }
+    .mode strong {
+      color: var(--infie-teal);
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+    }
+    .mode span {
+      color: var(--infie-silver);
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    .section { margin-top: 1.85rem; }
+
+    .status {
+      margin-top: 1.7rem;
+      background: rgba(15, 15, 20, 0.72);
+      border: 1px solid rgba(171, 239, 163, 0.22);
+      border-left: 4px solid var(--i2-mint);
+      border-radius: var(--i2-radius);
+      padding: 0.9rem 1.1rem;
+    }
+    .status p { margin: 0; }
+    .status strong {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--i2-mint);
+      margin-bottom: 0.2rem;
+    }
+
+    .involved {
+      background: rgba(15, 15, 20, 0.72);
+      border: 1px solid rgba(224, 224, 224, 0.08);
+      border-radius: var(--i2-radius);
+      padding: 1.05rem 1.15rem 0.25rem;
+      margin-top: 0.5rem;
+    }
+    .involved > p { color: var(--i2-text-muted); }
+    ul.contacts {
+      list-style: none;
+      margin: 0.1rem 0 0;
+      padding: 0;
+    }
+    ul.contacts li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      padding: 0.65rem 0;
+      border-top: 1px solid rgba(224, 224, 224, 0.08);
+    }
+    ul.contacts span {
+      flex: 1 1 10rem;
+      color: var(--i2-secondary);
+    }
+
+    footer {
+      border-top: 1px solid rgba(224, 224, 224, 0.08);
+      padding: 1rem 0 1.4rem;
+      color: var(--i2-secondary);
+      font-size: 0.85rem;
+    }
+    footer p { margin: 0; }
+
+    @media (max-width: 720px) {
+      .surfaces { grid-template-columns: 1fr; }
+      .infie {
+        grid-template-columns: 1fr;
+        text-align: left;
+        padding: 1rem 1rem 1.1rem;
+      }
+      .infie-art {
+        width: min(13rem, 64%);
+        margin: 0 auto;
+      }
+      .org-name { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <div class="logo">
+        <span class="i2-mark">
+          <span class="i2-tile" aria-hidden="true">
+            <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <rect width="40" height="40" rx="12" fill="#abefa3"/>
+              <path d="M9.2 20c0-3.15 2.35-5.7 5.25-5.7 2.15 0 3.55 1.2 5.55 4.1 2-2.9 3.4-4.1 5.55-4.1 2.9 0 5.25 2.55 5.25 5.7s-2.35 5.7-5.25 5.7c-2.15 0-3.55-1.2-5.55-4.1-2 2.9-3.4 4.1-5.55 4.1-2.9 0-5.25-2.55-5.25-5.7z" fill="none" stroke="#0a0814" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="wordmark">i2</span>
+        </span>
+        <span class="org-name">
+          <strong>The iSquared Project</strong>
+        </span>
+      </div>
+      <span class="phase">Planning phase</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="prose">
+        <h1>Help people learn, create, and maintain software.</h1>
+        <p class="lede">The iSquared Project is an emerging open-source, public-benefit effort to help people learn, create, and maintain software through accessible, AI-assisted developer tooling. We are building an AI-native IDE and an ecosystem of surfaces and agents, and we are planning that work in public before more code is written. Users should keep control of their code, their privacy, their portability, and their choice of model provider.</p>
+      </div>
+
+      <div class="surfaces">
+        <article class="card">
+          <span class="tag tag-mint">Prototype</span>
+          <h3>Desktop IDE</h3>
+          <p>A desktop IDE prototype already exists.</p>
+        </article>
+        <article class="card">
+          <span class="tag tag-teal">Started</span>
+          <h3>Meta Quest companion</h3>
+          <p>A companion for Meta Quest has been started.</p>
+        </article>
+        <article class="card">
+          <span class="tag tag-silver">Planned</span>
+          <h3>Surfaces everywhere</h3>
+          <p>Watches, phones, TVs, and VR headsets are planned, not shipped.</p>
+        </article>
+      </div>
+
+      <div class="plan-row">
+        <a class="plan-cta" href="https://github.com/iSquared-dev/roadmap">Read the public plan</a>
+        <p class="plan-note">The tentative plan lives in the <a href="https://github.com/iSquared-dev/roadmap">roadmap</a> repository, including <a href="https://github.com/iSquared-dev/roadmap/blob/main/PLAN.md">PLAN.md</a>.</p>
+      </div>
+
+      <section class="infie" aria-labelledby="infie-heading">
+        <figure class="infie-art">
+          <img src="img/infie.webp" alt="Infie, a glowing teal infinity mark with two bright eyes and a trail of light" width="1600" height="1600">
+        </figure>
+        <div>
+          <h2 id="infie-heading">Infie</h2>
+          <p>Infie is iSquared’s project-management agent. Her primary job is helping developers manage their projects: keeping track of the plan, the decisions, and the work, and keeping it all moving.</p>
+          <p class="muted">With the right setup, including context about the decisions a developer would make while away, Infie in complete mode can act on the developer’s behalf. Guided mode keeps approvals in the loop.</p>
+          <ul class="modes">
+            <li class="mode">
+              <strong>Complete mode</strong>
+              <span>Can act on the developer’s behalf when she has the right context.</span>
+            </li>
+            <li class="mode">
+              <strong>Guided mode</strong>
+              <span>Keeps approvals in the loop.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="intelligence-heading">
+        <div class="prose">
+          <h2 id="intelligence-heading">Infinite intelligence</h2>
+          <p>Free access requires a session completion form at the end of each session. That exchange is the idea behind the free “infinite intelligence” model. Any shared learning is previewed and explicitly approved by the user first.</p>
+        </div>
+      </section>
+
+      <div class="status">
+        <p><strong>Status</strong> Planning phase. This is a plan in progress, built in public. Feedback is welcome.</p>
+      </div>
+
+      <section class="section" aria-labelledby="involved-heading">
+        <h2 id="involved-heading">Get involved</h2>
+        <div class="involved">
+          <p>We are looking for contributors, partners, and funders who share this mission.</p>
+          <ul class="contacts">
+            <li>
+              <span>Contributors and general inquiries</span>
+              <a href="mailto:office@isquared.dev">office@isquared.dev</a>
+            </li>
+            <li>
+              <span>Partners</span>
+              <a href="mailto:partnerships@isquared.dev">partnerships@isquared.dev</a>
+            </li>
+            <li>
+              <span>Funders and grants</span>
+              <a href="mailto:grants@isquared.dev">grants@isquared.dev</a>
+            </li>
+            <li>
+              <span>Source and organization</span>
+              <a href="https://github.com/iSquared-dev">github.com/iSquared-dev</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>The iSquared Project · isquared.dev · <a href="timeline/">Timeline</a> · Planning phase.</p>
+    </div>
+  </footer>
+</body>
+</html>
