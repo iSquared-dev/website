@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Send feedback to The iSquared Project about the prototype, the website, or a partnership.">
+  <title>Feedback · The iSquared Project</title>
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="%23abefa3"/><path d="M9.2 20c0-3.15 2.35-5.7 5.25-5.7 2.15 0 3.55 1.2 5.55 4.1 2-2.9 3.4-4.1 5.55-4.1 2.9 0 5.25 2.55 5.25 5.7s-2.35 5.7-5.25 5.7c-2.15 0-3.55-1.2-5.55-4.1-2 2.9-3.4 4.1-5.55 4.1-2.9 0-5.25-2.55-5.25-5.7z" fill="none" stroke="%230a0814" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --i2-font-ui: "Rounded Mplus 1c", "M PLUS Rounded 1c", system-ui, sans-serif;
+      --i2-font-display: "Space Grotesk", system-ui, sans-serif;
+      --i2-radius: 0.625rem;
+      --i2-radius-sm: calc(var(--i2-radius) - 4px);
+      --i2-radius-pill: 999px;
+      --i2-wordmark-tracking: -0.03em;
+      --i2-mint: #abefa3;
+      --i2-mint-ink: #0a0814;
+      --i2-black: #000000;
+      --i2-text: #e0e0e0;
+      --i2-text-muted: #c5c5c5;
+      --i2-secondary: #7b9ab5;
+      --i2-white: #ffffff;
+      --infie-teal: #2dd4bf;
+      --color-bg: var(--i2-black);
+      --color-text: var(--i2-text);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--i2-font-ui);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--color-text);
+      background:
+        radial-gradient(ellipse 70% 42% at 8% -8%, rgba(171, 239, 163, 0.10), transparent 58%),
+        radial-gradient(ellipse 50% 36% at 100% 8%, rgba(11, 19, 29, 0.9), transparent 60%),
+        var(--color-bg);
+      min-height: 100vh;
+    }
+
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: -3.5rem;
+      background: var(--i2-mint);
+      color: var(--i2-mint-ink);
+      font-weight: 700;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--i2-radius-sm);
+      z-index: 20;
+      text-decoration: none;
+    }
+    .skip:focus { top: 0.75rem; }
+
+    a {
+      color: var(--i2-mint);
+      text-underline-offset: 0.18em;
+    }
+    a:hover { color: #c6f6bf; }
+    a:focus-visible, .skip:focus-visible, .plan-cta:focus-visible {
+      outline: 2px solid var(--i2-mint);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(60rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+    }
+    .prose { max-width: 42rem; }
+
+    header { padding: 1.25rem 0 0.35rem; }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .i2-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .i2-tile {
+      width: 2.5rem;
+      height: 2.5rem;
+      flex: 0 0 2.5rem;
+      display: block;
+    }
+    .i2-tile svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .wordmark {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 1.7rem;
+      letter-spacing: var(--i2-wordmark-tracking);
+      color: var(--i2-white);
+      line-height: 1;
+    }
+    .org-name {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
+      padding-left: 0.9rem;
+      border-left: 1px solid rgba(123, 154, 181, 0.35);
+    }
+    .org-name strong {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      color: var(--i2-text);
+    }
+    .back {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    main { padding: 0.85rem 0 2rem; }
+    h1 {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--i2-white);
+      font-size: clamp(2rem, 4.6vw, 2.7rem);
+      margin: 0.4rem 0 0.75rem;
+    }
+    p { margin: 0 0 1rem; }
+    .lede {
+      font-size: 1.06rem;
+      color: var(--i2-text);
+    }
+    .muted { color: var(--i2-text-muted); }
+
+    .form-card {
+      background: rgba(15, 15, 20, 0.72);
+      border: 1px solid rgba(224, 224, 224, 0.08);
+      border-radius: var(--i2-radius);
+      padding: 1.05rem 1.15rem 1.15rem;
+      margin-top: 0.35rem;
+    }
+    .field { margin: 0 0 0.9rem; }
+    .field label {
+      display: block;
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: -0.02em;
+      color: var(--i2-white);
+      margin-bottom: 0.35rem;
+    }
+    .optional {
+      font-family: var(--i2-font-ui);
+      font-weight: 400;
+      color: var(--i2-text-muted);
+    }
+    input, select, textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--i2-text);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(224, 224, 224, 0.16);
+      border-radius: var(--i2-radius-sm);
+      padding: 0.55rem 0.7rem;
+    }
+    textarea {
+      min-height: 9rem;
+      resize: vertical;
+    }
+    input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--i2-mint);
+      outline-offset: 2px;
+      border-color: var(--i2-mint);
+    }
+    select { color-scheme: dark; }
+    .plan-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--i2-mint);
+      color: var(--i2-mint-ink);
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      border: 0;
+      border-radius: var(--i2-radius);
+      padding: 0.6rem 0.95rem;
+      cursor: pointer;
+    }
+    .plan-cta:hover { color: var(--i2-mint-ink); background: #c6f6bf; }
+    .plan-cta:disabled { opacity: 0.65; cursor: wait; }
+    .form-status {
+      margin: 0.9rem 0 0;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--i2-radius);
+    }
+    .form-status[hidden] { display: none; }
+    .form-status.ok {
+      background: rgba(171, 239, 163, 0.12);
+      border: 1px solid rgba(171, 239, 163, 0.45);
+      color: var(--i2-mint);
+    }
+    .form-status.err {
+      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: var(--infie-teal);
+    }
+    .honey {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    footer {
+      border-top: 1px solid rgba(224, 224, 224, 0.08);
+      padding: 1rem 0 1.4rem;
+      color: var(--i2-secondary);
+      font-size: 0.85rem;
+    }
+    footer p { margin: 0; }
+
+    @media (max-width: 720px) {
+      .org-name { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <div class="logo">
+        <span class="i2-mark">
+          <span class="i2-tile" aria-hidden="true">
+            <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <rect width="40" height="40" rx="12" fill="#abefa3"/>
+              <path d="M9.2 20c0-3.15 2.35-5.7 5.25-5.7 2.15 0 3.55 1.2 5.55 4.1 2-2.9 3.4-4.1 5.55-4.1 2.9 0 5.25 2.55 5.25 5.7s-2.35 5.7-5.25 5.7c-2.15 0-3.55-1.2-5.55-4.1-2 2.9-3.4 4.1-5.55 4.1-2.9 0-5.25-2.55-5.25-5.7z" fill="none" stroke="#0a0814" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="wordmark">i²</span>
+        </span>
+        <span class="org-name">
+          <strong>The iSquared Project</strong>
+        </span>
+      </div>
+      <a class="back" href="/">← Home</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="prose">
+        <h1>Feedback</h1>
+        <p class="lede">Tell us what is working, what is missing, or how you would like to partner. Messages are sent to <a href="mailto:office@isquared.dev">office@isquared.dev</a>.</p>
+        <form class="form-card" id="feedback-form" action="https://formsubmit.co/ajax/office@isquared.dev" method="post" novalidate>
+          <div class="field">
+            <label for="name">Name <span class="optional">(optional)</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="200">
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="optional">(optional)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="200" inputmode="email">
+          </div>
+          <div class="field">
+            <label for="feedback-type">Feedback type</label>
+            <select id="feedback-type" name="feedback_type" required>
+              <option value="" selected>Choose a type</option>
+              <option>Prototype</option>
+              <option>Website</option>
+              <option>Partnership</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required maxlength="8000"></textarea>
+          </div>
+          <div class="honey" aria-hidden="true">
+            <label for="_honey">Leave this empty</label>
+            <input id="_honey" name="_honey" type="text" tabindex="-1" autocomplete="off" value="">
+          </div>
+          <button class="plan-cta" type="submit">Send feedback</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>The iSquared Project · <a href="/">isquared.dev</a> · <a href="/timeline/">Timeline</a> · Planning phase.</p>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('feedback-form');
+    const status = document.getElementById('form-status');
+    const submitButton = form.querySelector('button[type="submit"]');
+    const endpoint = 'https://formsubmit.co/ajax/office@isquared.dev';
+
+    function showStatus(kind, text) {
+      status.hidden = false;
+      status.className = 'form-status ' + kind;
+      status.textContent = text;
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const feedbackType = String(data.get('feedback_type') || '').trim();
+      const message = String(data.get('message') || '').trim();
+      const email = String(data.get('email') || '').trim();
+
+      if (!feedbackType || !message) {
+        showStatus('err', 'Choose a feedback type and write a message.');
+        return;
+      }
+      if (email && !form.elements.email.checkValidity()) {
+        showStatus('err', 'That email address does not look valid.');
+        form.elements.email.focus();
+        return;
+      }
+
+      const payload = {
+        name: String(data.get('name') || '').trim(),
+        _replyto: email,
+        feedback_type: feedbackType,
+        message,
+        _honey: String(data.get('_honey') || ''),
+        _template: 'table',
+        _subject: '[i² Feedback] ' + feedbackType,
+      };
+
+      if (payload._honey) {
+        form.reset();
+        showStatus('ok', 'Thanks. Your feedback was sent.');
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending…';
+      status.hidden = true;
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+        const body = await response.json().catch(() => null);
+        if (!response.ok || (body && (body.success === false || body.success === 'false'))) {
+          throw new Error('send failed');
+        }
+        form.reset();
+        showStatus('ok', 'Thanks. Your feedback was sent.');
+      } catch (error) {
+        showStatus('err', 'That did not send. Please try again, or email office@isquared.dev.');
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send feedback';
+      }
+    });
+  </script>
+</body>
+</html>

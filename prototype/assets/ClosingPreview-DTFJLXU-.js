@@ -1,0 +1,1 @@
+import{j as e}from"./index-CFxgr7b7.js";import{C as n,c as o}from"./ClosingSequence-DMJ61a4x.js";function a(){const i=new URLSearchParams(window.location.search).get("debug")==="1";return e.jsx("main",{className:"hill-preview",children:e.jsx(n,{config:o,debug:i})})}export{a as default};
