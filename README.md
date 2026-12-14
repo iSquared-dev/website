@@ -6,10 +6,12 @@ Source for [isquared.dev](https://isquared.dev), the static site of The iSquared
 
 - `index.html` — the home page (styles are inline)
 - `timeline/index.html` — the project timeline, served at `/timeline/`
-- `feedback/index.html` — the feedback form, served at `/feedback/`
+- `feedback/index.html` — the prototype usability survey, about 3 minutes, served at `/feedback/`
 - `img/infie.webp` — Infie artwork referenced by the home page
 - `prototype/` — the built static i² IDE prototype, served at `/prototype/`
 - `prototype/BUILD-INFO.md` — the source commit this `prototype/` folder was built from
+
+The built prototype already links **Send feedback** to `https://isquared.dev/feedback/`, in the header and at the end of the Meet Infie tour. Its end-of-session form does not open this page. That form posts on its own to the same inbox with the subject `[i² Feedback] Session completion`. This repository does not change that app.
 
 ## Preview locally
 

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Send feedback to The iSquared Project about the prototype, the website, or a partnership.">
-  <title>Feedback · The iSquared Project</title>
+  <meta name="description" content="A three-minute usability survey for the i² IDE prototype. Only the last question is required.">
+  <title>Prototype survey · The iSquared Project</title>
   <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="%23abefa3"/><path d="M9.2 20c0-3.15 2.35-5.7 5.25-5.7 2.15 0 3.55 1.2 5.55 4.1 2-2.9 3.4-4.1 5.55-4.1 2.9 0 5.25 2.55 5.25 5.7s-2.35 5.7-5.25 5.7c-2.15 0-3.55-1.2-5.55-4.1-2 2.9-3.4 4.1-5.55 4.1-2.9 0-5.25-2.55-5.25-5.7z" fill="none" stroke="%230a0814" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,7 +77,8 @@
       text-underline-offset: 0.18em;
     }
     a:hover { color: #c6f6bf; }
-    a:focus-visible, .skip:focus-visible, .plan-cta:focus-visible {
+    a:focus-visible, .skip:focus-visible, .plan-cta:focus-visible,
+    input:focus-visible, textarea:focus-visible {
       outline: 2px solid var(--i2-mint);
       outline-offset: 3px;
     }
@@ -96,27 +97,15 @@
       gap: 1rem;
       flex-wrap: wrap;
     }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
-    .i2-mark {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
+    .logo { display: flex; align-items: center; gap: 0.9rem; }
+    .i2-mark { display: flex; align-items: center; gap: 0.55rem; }
     .i2-tile {
       width: 2.5rem;
       height: 2.5rem;
       flex: 0 0 2.5rem;
       display: block;
     }
-    .i2-tile svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .i2-tile svg { width: 100%; height: 100%; display: block; }
     .wordmark {
       font-family: var(--i2-font-display);
       font-weight: 700;
@@ -157,35 +146,84 @@
       margin: 0.4rem 0 0.75rem;
     }
     p { margin: 0 0 1rem; }
-    .lede {
-      font-size: 1.06rem;
-      color: var(--i2-text);
-    }
+    .lede { font-size: 1.06rem; color: var(--i2-text); }
     .muted { color: var(--i2-text-muted); }
 
     .form-card {
       background: rgba(15, 15, 20, 0.72);
       border: 1px solid rgba(224, 224, 224, 0.08);
       border-radius: var(--i2-radius);
-      padding: 1.05rem 1.15rem 1.15rem;
+      padding: 1.15rem 1.15rem 1.2rem;
       margin-top: 0.35rem;
     }
-    .field { margin: 0 0 0.9rem; }
-    .field label {
+    fieldset {
+      border: 0;
+      margin: 0 0 1.15rem;
+      padding: 0 0 1.1rem;
+      border-bottom: 1px solid rgba(224, 224, 224, 0.08);
+    }
+    fieldset:last-of-type { border-bottom: 0; margin-bottom: 0.4rem; }
+    legend {
       display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0 0 0.45rem;
       font-family: var(--i2-font-display);
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 1.02rem;
       letter-spacing: -0.02em;
       color: var(--i2-white);
-      margin-bottom: 0.35rem;
+      line-height: 1.35;
+    }
+    .hint {
+      margin: -0.15rem 0 0.6rem;
+      color: var(--i2-text-muted);
+      font-size: 0.9rem;
     }
     .optional {
       font-family: var(--i2-font-ui);
       font-weight: 400;
       color: var(--i2-text-muted);
     }
-    input, select, textarea {
+    .req {
+      display: inline-block;
+      margin-left: 0.35rem;
+      font-family: var(--i2-font-ui);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--i2-mint-ink);
+      background: var(--i2-mint);
+      border-radius: var(--i2-radius-pill);
+      padding: 0.12rem 0.48rem;
+      vertical-align: middle;
+    }
+    .choices { display: flex; flex-direction: column; gap: 0.35rem; }
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      margin: 0;
+      cursor: pointer;
+    }
+    .choice input {
+      width: 1.05rem;
+      height: 1.05rem;
+      margin: 0.28rem 0 0;
+      flex: 0 0 auto;
+      accent-color: var(--i2-mint);
+    }
+    .follow {
+      display: block;
+      margin: 0.75rem 0 0.35rem;
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: -0.02em;
+      color: var(--i2-white);
+    }
+    input[type="text"], input[type="email"], textarea {
       width: 100%;
       font: inherit;
       color: var(--i2-text);
@@ -194,16 +232,50 @@
       border-radius: var(--i2-radius-sm);
       padding: 0.55rem 0.7rem;
     }
-    textarea {
-      min-height: 9rem;
-      resize: vertical;
+    textarea { min-height: 6.5rem; resize: vertical; }
+    textarea.short { min-height: 4.5rem; }
+    .scale {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
-    input:focus-visible, select:focus-visible, textarea:focus-visible {
+    .scale label {
+      flex: 1 1 3.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.6rem;
+      margin: 0;
+      border: 1px solid rgba(224, 224, 224, 0.16);
+      border-radius: var(--i2-radius-sm);
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      color: var(--i2-white);
+      cursor: pointer;
+    }
+    .scale input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+    .scale label:has(input:focus-visible) {
       outline: 2px solid var(--i2-mint);
-      outline-offset: 2px;
+      outline-offset: 3px;
+    }
+    .scale label:has(input:checked) {
+      background: var(--i2-mint);
+      color: var(--i2-mint-ink);
       border-color: var(--i2-mint);
     }
-    select { color-scheme: dark; }
+    .scale-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0.35rem 0 0;
+      color: var(--i2-text-muted);
+      font-size: 0.82rem;
+    }
     .plan-cta {
       display: inline-flex;
       align-items: center;
@@ -245,6 +317,7 @@
       height: 1px;
       overflow: hidden;
     }
+    #who-other-wrap[hidden] { display: none; }
 
     footer {
       border-top: 1px solid rgba(224, 224, 224, 0.08);
@@ -284,36 +357,164 @@
   <main id="main">
     <div class="wrap">
       <div class="prose">
-        <h1>Feedback</h1>
-        <p class="lede">Tell us what is working, what is missing, or how you would like to partner. Messages are sent to <a href="mailto:office@isquared.dev">office@isquared.dev</a>.</p>
+        <h1>Prototype survey</h1>
+        <p class="lede">About 3 minutes. This is about the i² prototype you just tried. Only question 10 is required. Answers are sent to <a href="mailto:office@isquared.dev">office@isquared.dev</a>.</p>
         <form class="form-card" id="feedback-form" action="https://formsubmit.co/ajax/office@isquared.dev" method="post" novalidate>
-          <div class="field">
-            <label for="name">Name <span class="optional">(optional)</span></label>
+          <fieldset>
+            <legend>1. Who are you?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="who" value="Indie dev"> Indie dev</label>
+              <label class="choice"><input type="radio" name="who" value="Game dev"> Game dev</label>
+              <label class="choice"><input type="radio" name="who" value="Team lead"> Team lead</label>
+              <label class="choice"><input type="radio" name="who" value="Student"> Student</label>
+              <label class="choice"><input type="radio" name="who" value="Partner or reviewer"> Partner or reviewer</label>
+              <label class="choice"><input type="radio" name="who" value="Other"> Other</label>
+            </div>
+            <div id="who-other-wrap" hidden>
+              <label class="follow" for="who-other">If other, what describes you? <span class="optional">(optional)</span></label>
+              <input id="who-other" name="who_other" type="text" maxlength="200">
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. How far did you get?</legend>
+            <p class="hint">Select every part you reached.</p>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="how_far" value="Sign-in only"> Sign-in only</label>
+              <label class="choice"><input type="checkbox" name="how_far" value="Meet Infie intro"> Meet Infie intro</label>
+              <label class="choice"><input type="checkbox" name="how_far" value="Home and project tour"> Home and project tour</label>
+              <label class="choice"><input type="checkbox" name="how_far" value="Full session through PR and completion form"> Full session through PR and completion form</label>
+              <label class="choice"><input type="checkbox" name="how_far" value="Widgets"> Widgets</label>
+              <label class="choice"><input type="checkbox" name="how_far" value="Learn and Education tutorials"> Learn and Education tutorials</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. How clear was it what i² does after the tour?</legend>
+            <div class="scale" role="radiogroup" aria-label="Clarity from 1 to 5">
+              <label>1<input type="radio" name="clarity" value="1"></label>
+              <label>2<input type="radio" name="clarity" value="2"></label>
+              <label>3<input type="radio" name="clarity" value="3"></label>
+              <label>4<input type="radio" name="clarity" value="4"></label>
+              <label>5<input type="radio" name="clarity" value="5"></label>
+            </div>
+            <p class="scale-caption"><span>1, unclear</span><span>5, clear</span></p>
+            <label class="follow" for="still-unclear">What is still unclear? <span class="optional">(optional)</span></label>
+            <textarea class="short" id="still-unclear" name="still_unclear" maxlength="2000"></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>4. In your own words, what is the difference between a Project, a Session, a Session Agent, and Infie?</legend>
+            <p class="hint">Optional.</p>
+            <textarea id="difference" name="difference" maxlength="4000" aria-label="Difference between a Project, a Session, a Session Agent, and Infie"></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>5. How was the tutorial length and pace?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="pace" value="Too long"> Too long</label>
+              <label class="choice"><input type="radio" name="pace" value="About right"> About right</label>
+              <label class="choice"><input type="radio" name="pace" value="Too short"> Too short</label>
+              <label class="choice"><input type="radio" name="pace" value="I skipped parts"> I skipped parts</label>
+            </div>
+            <label class="follow" for="pace-notes">Which dialogue felt too long, or where did you wait on text? <span class="optional">(optional)</span></label>
+            <textarea class="short" id="pace-notes" name="pace_notes" maxlength="2000"></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>6. Was it always clear what to click next?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="next_click" value="Always"> Always</label>
+              <label class="choice"><input type="radio" name="next_click" value="Mostly"> Mostly</label>
+              <label class="choice"><input type="radio" name="next_click" value="I hesitated or had to click twice a few times"> I hesitated or had to click twice a few times</label>
+              <label class="choice"><input type="radio" name="next_click" value="Often lost"> Often lost</label>
+            </div>
+            <label class="follow" for="next-click-where">Where? <span class="optional">(optional)</span></label>
+            <textarea class="short" id="next-click-where" name="next_click_where" maxlength="2000"></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>7. Did anything confuse you or feel broken?</legend>
+            <p class="hint">Select any that apply.</p>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="confused" value="Sign-in screen"> Sign-in screen</label>
+              <label class="choice"><input type="checkbox" name="confused" value="Illustrative pricing screen"> Illustrative pricing screen</label>
+              <label class="choice"><input type="checkbox" name="confused" value="Prototype Limit pop-ups"> Prototype Limit pop-ups</label>
+              <label class="choice"><input type="checkbox" name="confused" value="Voice or music"> Voice or music</label>
+              <label class="choice"><input type="checkbox" name="confused" value="Controller step"> Controller step</label>
+              <label class="choice"><input type="checkbox" name="confused" value="Simulator or web preview"> Simulator or web preview</label>
+              <label class="choice"><input type="checkbox" name="confused" value="Session tasks or branch names not matching"> Session tasks or branch names not matching</label>
+              <label class="choice"><input type="checkbox" name="confused" value="Completion form"> Completion form</label>
+            </div>
+            <label class="follow" for="confused-notes">Anything else? <span class="optional">(optional)</span></label>
+            <textarea class="short" id="confused-notes" name="confused_notes" maxlength="2000"></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>8. How did Infie’s personality land (the sarcastic default, and lines like “Now go build cool stuff”)?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="personality" value="Loved it"> Loved it</label>
+              <label class="choice"><input type="radio" name="personality" value="Fine"> Fine</label>
+              <label class="choice"><input type="radio" name="personality" value="Too much"> Too much</label>
+              <label class="choice"><input type="radio" name="personality" value="Not for me"> Not for me</label>
+            </div>
+            <label class="follow" for="personality-notes">Anything to add? <span class="optional">(optional)</span></label>
+            <textarea class="short" id="personality-notes" name="personality_notes" maxlength="2000"></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>9. Which 1 or 2 features matter most to you?</legend>
+            <p class="hint" id="feature-hint">Pick one or two.</p>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="features" value="Voice orchestration"> Voice orchestration</label>
+              <label class="choice"><input type="checkbox" name="features" value="Project folder files"> Project folder files</label>
+              <label class="choice"><input type="checkbox" name="features" value="Parallel Sessions and worktrees"> Parallel Sessions and worktrees</label>
+              <label class="choice"><input type="checkbox" name="features" value="Built-in simulators"> Built-in simulators</label>
+              <label class="choice"><input type="checkbox" name="features" value="Widgets and games"> Widgets and games</label>
+              <label class="choice"><input type="checkbox" name="features" value="Focus music that ducks while you talk"> Focus music that ducks while you talk</label>
+              <label class="choice"><input type="checkbox" name="features" value="Infie managing the project"> Infie managing the project</label>
+            </div>
+            <p class="follow">Would you use i² on a real project?</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="would_use" value="Yes"> Yes</label>
+              <label class="choice"><input type="radio" name="would_use" value="Maybe"> Maybe</label>
+              <label class="choice"><input type="radio" name="would_use" value="No"> No</label>
+            </div>
+            <label class="follow" for="hold-back">What would hold you back? <span class="optional">(optional)</span></label>
+            <textarea class="short" id="hold-back" name="hold_back" maxlength="2000"></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>10. What is the one thing we should change first? <span class="req">Required</span></legend>
+            <textarea id="change-first" name="change_first" required aria-required="true" maxlength="4000"></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>Optional</legend>
+            <p class="hint">Readability, and how to reach you.</p>
+            <p class="follow">How readable were the text size and contrast?</p>
+            <div class="scale" role="radiogroup" aria-label="Readability from 1 to 5">
+              <label>1<input type="radio" name="readability" value="1"></label>
+              <label>2<input type="radio" name="readability" value="2"></label>
+              <label>3<input type="radio" name="readability" value="3"></label>
+              <label>4<input type="radio" name="readability" value="4"></label>
+              <label>5<input type="radio" name="readability" value="5"></label>
+            </div>
+            <p class="scale-caption"><span>1, hard to read</span><span>5, easy to read</span></p>
+            <label class="follow" for="screen-size">Screen size <span class="optional">(optional)</span></label>
+            <input id="screen-size" name="screen_size" type="text" maxlength="120" placeholder="For example, 14-inch laptop">
+            <label class="follow" for="name">Name <span class="optional">(optional)</span></label>
             <input id="name" name="name" type="text" autocomplete="name" maxlength="200">
-          </div>
-          <div class="field">
-            <label for="email">Email <span class="optional">(optional)</span></label>
+            <label class="follow" for="email">Email for follow-up <span class="optional">(optional)</span></label>
             <input id="email" name="email" type="email" autocomplete="email" maxlength="200" inputmode="email">
-          </div>
-          <div class="field">
-            <label for="feedback-type">Feedback type</label>
-            <select id="feedback-type" name="feedback_type" required>
-              <option value="" selected>Choose a type</option>
-              <option>Prototype</option>
-              <option>Website</option>
-              <option>Partnership</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" required maxlength="8000"></textarea>
-          </div>
+            <label class="choice" style="margin-top:0.85rem"><input id="ok-to-contact" name="ok_to_contact" type="checkbox" value="Yes"> It is OK to contact me</label>
+          </fieldset>
+
           <div class="honey" aria-hidden="true">
             <label for="_honey">Leave this empty</label>
             <input id="_honey" name="_honey" type="text" tabindex="-1" autocomplete="off" value="">
           </div>
-          <button class="plan-cta" type="submit">Send feedback</button>
+          <button class="plan-cta" type="submit">Send the survey</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
@@ -331,6 +532,7 @@
     const status = document.getElementById('form-status');
     const submitButton = form.querySelector('button[type="submit"]');
     const endpoint = 'https://formsubmit.co/ajax/office@isquared.dev';
+    const otherWrap = document.getElementById('who-other-wrap');
 
     function showStatus(kind, text) {
       status.hidden = false;
@@ -338,15 +540,49 @@
       status.textContent = text;
     }
 
+    function checkedValues(name) {
+      return [...form.querySelectorAll('input[name="' + name + '"]:checked')].map((el) => el.value);
+    }
+
+    function radioValue(name) {
+      const picked = form.querySelector('input[name="' + name + '"]:checked');
+      return picked ? picked.value : '';
+    }
+
+    function fieldText(id) {
+      return String(form.elements[id].value || '').trim();
+    }
+
+    form.addEventListener('change', (event) => {
+      if (event.target.name === 'who') {
+        otherWrap.hidden = event.target.value !== 'Other';
+      }
+      if (event.target.name === 'features') {
+        const boxes = [...form.querySelectorAll('input[name="features"]')];
+        const picked = boxes.filter((box) => box.checked);
+        if (picked.length > 2) event.target.checked = false;
+        const atLimit = boxes.filter((box) => box.checked).length >= 2;
+        boxes.forEach((box) => {
+          box.disabled = atLimit && !box.checked;
+        });
+      }
+    });
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const data = new FormData(form);
-      const feedbackType = String(data.get('feedback_type') || '').trim();
-      const message = String(data.get('message') || '').trim();
-      const email = String(data.get('email') || '').trim();
+      const honey = String(form.elements._honey.value || '');
+      if (honey) {
+        form.reset();
+        otherWrap.hidden = true;
+        showStatus('ok', 'Thanks. Your feedback was sent.');
+        return;
+      }
 
-      if (!feedbackType || !message) {
-        showStatus('err', 'Choose a feedback type and write a message.');
+      const changeFirst = fieldText('change-first');
+      const email = fieldText('email');
+      if (!changeFirst) {
+        showStatus('err', 'Question 10 is required. What is the one thing we should change first?');
+        form.elements['change-first'].focus();
         return;
       }
       if (email && !form.elements.email.checkValidity()) {
@@ -355,21 +591,35 @@
         return;
       }
 
+      const who = radioValue('who');
       const payload = {
-        name: String(data.get('name') || '').trim(),
-        _replyto: email,
-        feedback_type: feedbackType,
-        message,
-        _honey: String(data.get('_honey') || ''),
-        _template: 'table',
-        _subject: '[i² Feedback] ' + feedbackType,
+        'Who are you': who,
+        'Who are you, other': who === 'Other' ? fieldText('who-other') : '',
+        'How far did you get': checkedValues('how_far').join('; '),
+        'How clear was what i² does (1 to 5)': radioValue('clarity'),
+        'What is still unclear': fieldText('still-unclear'),
+        'Project, Session, Session Agent, and Infie': fieldText('difference'),
+        'Tutorial length and pace': radioValue('pace'),
+        'Which dialogue felt too long, or where you waited': fieldText('pace-notes'),
+        'Was it clear what to click next': radioValue('next_click'),
+        'Where the next click was unclear': fieldText('next-click-where'),
+        'What confused you or felt broken': checkedValues('confused').join('; '),
+        'Confusion notes': fieldText('confused-notes'),
+        "How Infie's personality landed": radioValue('personality'),
+        'Infie personality notes': fieldText('personality-notes'),
+        'Features that matter most': checkedValues('features').slice(0, 2).join('; '),
+        'Would you use i² on a real project': radioValue('would_use'),
+        'What would hold you back': fieldText('hold-back'),
+        'One thing to change first': changeFirst,
+        'Text size and contrast (1 to 5)': radioValue('readability'),
+        'Screen size': fieldText('screen-size'),
+        'Name': fieldText('name'),
+        '_replyto': email,
+        'OK to contact me': form.elements['ok-to-contact'].checked ? 'Yes' : 'No',
+        '_honey': '',
+        '_template': 'table',
+        '_subject': '[i² Feedback] Prototype survey',
       };
-
-      if (payload._honey) {
-        form.reset();
-        showStatus('ok', 'Thanks. Your feedback was sent.');
-        return;
-      }
 
       submitButton.disabled = true;
       submitButton.textContent = 'Sending…';
@@ -389,12 +639,16 @@
           throw new Error('send failed');
         }
         form.reset();
+        otherWrap.hidden = true;
+        [...form.querySelectorAll('input[name="features"]')].forEach((box) => {
+          box.disabled = false;
+        });
         showStatus('ok', 'Thanks. Your feedback was sent.');
       } catch (error) {
         showStatus('err', 'That did not send. Please try again, or email office@isquared.dev.');
       } finally {
         submitButton.disabled = false;
-        submitButton.textContent = 'Send feedback';
+        submitButton.textContent = 'Send the survey';
       }
     });
   </script>
