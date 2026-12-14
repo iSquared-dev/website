@@ -43,7 +43,7 @@ Keep `prototype/` as its own folder. The app must be served at `https://isquared
 
 The files in `prototype/` (except `BUILD-INFO.md`) are the static output of `apps/i2-ide-prototype` in [DavidJGrimsley/mrdj-dev-suite](https://github.com/DavidJGrimsley/mrdj-dev-suite). That repository is read-only from here. Do not push to it.
 
-This copy was built from unmerged [PR #99](https://github.com/DavidJGrimsley/mrdj-dev-suite/pull/99). After that pull request merges, rebuild from `main`.
+This copy was built from `main` at `60b37b8825a3be5a36c44c1dfb40b4164658d1cb`, after [PR #99](https://github.com/DavidJGrimsley/mrdj-dev-suite/pull/99) merged.
 
 1. Clone the source repo and check out the commit to publish. After PR #99 merges, use `main`.
 2. From `apps/i2-ide-prototype`, install and build. That app is its own package (not the monorepo workspace). It needs Node 22+ and pnpm 10.34.3, pinned in the app's `.mise.toml`. See `docs/hosted-build.md` and `package.json`.
@@ -53,7 +53,7 @@ This copy was built from unmerged [PR #99](https://github.com/DavidJGrimsley/mrd
    node scripts/build-hosted.mjs --base /prototype/
    ```
 
-   On commit `95b018d06041e8addd728f7ab644e2b32b233259`, `package.json` lists a `pnpm.overrides` entry for Vite that is not recorded in `pnpm-lock.yaml`, so a frozen install stops until that `pnpm` block is removed for the install. Vite is already locked at 6.3.5. Restore `package.json` before building. After PR #99 merges, check whether `main` still needs that step.
+   On `main` at `60b37b8825a3be5a36c44c1dfb40b4164658d1cb`, `package.json` still lists a `pnpm.overrides` entry for Vite that is not recorded in `pnpm-lock.yaml`, so a frozen install stops until that `pnpm` block is removed for the install. Vite is already locked at 6.3.5. Restore `package.json` before building.
 
 3. The static files are written to `dist-hosted/web`.
 4. In this repo, delete the previous contents of `prototype/` and copy everything inside `dist-hosted/web` into `prototype/`.
