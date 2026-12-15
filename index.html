@@ -214,10 +214,11 @@
       font-size: 0.92rem;
       color: var(--i2-text-muted);
     }
-    .card-cta {
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
       margin-top: 0.75rem;
-      font-size: 0.88rem;
-      padding: 0.45rem 0.75rem;
     }
     .tag {
       display: inline-block;
@@ -255,6 +256,12 @@
       padding: 0.6rem 0.95rem;
     }
     .plan-cta:hover { color: var(--i2-mint-ink); background: #c6f6bf; }
+    .plan-cta.card-cta {
+      margin-top: 0;
+      font-size: 0.8rem;
+      padding: 0.4rem 0.55rem;
+      white-space: nowrap;
+    }
     .plan-note {
       margin: 0;
       color: var(--i2-text-muted);
@@ -427,8 +434,11 @@
         <article class="card">
           <span class="tag tag-mint">Prototype</span>
           <h3>Desktop IDE</h3>
-          <p>A desktop IDE prototype already exists.</p>
-          <a class="plan-cta card-cta" href="/prototype/">Try the prototype</a>
+          <p>Please put this window in full screen before starting the experience.</p>
+          <div class="card-actions">
+            <a class="plan-cta card-cta" href="/prototype/">Demo Prototype</a>
+            <a class="plan-cta card-cta" href="/feedback/">Give feedback</a>
+          </div>
         </article>
         <article class="card">
           <span class="tag tag-teal">Started</span>
@@ -443,7 +453,6 @@
       </div>
 
       <div class="plan-row">
-        <a class="plan-cta" href="/feedback/">Give feedback</a>
         <a class="plan-cta" href="https://github.com/iSquared-dev/roadmap">Read the public plan</a>
         <p class="plan-note">The tentative plan lives in the <a href="https://github.com/iSquared-dev/roadmap">roadmap</a> repository, including <a href="https://github.com/iSquared-dev/roadmap/blob/main/PLAN.md">PLAN.md</a>.</p>
       </div>
@@ -504,6 +513,10 @@
             <li>
               <span>Source and organization</span>
               <a href="https://github.com/iSquared-dev">github.com/iSquared-dev</a>
+            </li>
+            <li>
+              <span>David Grimsley, Founder</span>
+              <a href="mailto:MrDJ@iSquared.dev">MrDJ@iSquared.dev</a>
             </li>
           </ul>
         </div>
