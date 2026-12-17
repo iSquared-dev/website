@@ -133,7 +133,34 @@
       font-weight: 700;
       text-decoration: none;
       font-size: 0.95rem;
+      white-space: nowrap;
     }
+    .bar-end {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.55rem;
+      margin-left: auto;
+      flex: 0 0 auto;
+    }
+    .support {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      background: var(--i2-mint);
+      color: var(--i2-mint-ink);
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      text-decoration: none;
+      border-radius: var(--i2-radius);
+      padding: 0.4rem 0.72rem;
+    }
+    .support:hover { color: var(--i2-mint-ink); background: #c6f6bf; }
+    footer .support-link { white-space: nowrap; }
 
     main { padding: 0.85rem 0 2rem; }
     h1, h2, h3 {
@@ -212,6 +239,10 @@
 
     @media (max-width: 720px) {
       .org-name { display: none; }
+      .bar { flex-wrap: nowrap; gap: 0.5rem; }
+      header .wrap { width: min(60rem, calc(100% - 1.25rem)); }
+      .back { font-size: 0.88rem; }
+      .support { font-size: 0.78rem; padding: 0.3rem 0.55rem; }
     }
   </style>
 </head>
@@ -233,7 +264,10 @@
           <strong>The iSquared Project</strong>
         </span>
       </div>
-      <a class="back" href="/">← Home</a>
+      <div class="bar-end">
+        <a class="back" href="/">← Home</a>
+        <a class="support" href="https://ko-fi.com/isquared" target="_blank" rel="noopener noreferrer">Support i²</a>
+      </div>
     </div>
   </header>
 
@@ -309,7 +343,7 @@
 
   <footer>
     <div class="wrap">
-      <p>The iSquared Project · <a href="/">isquared.dev</a> · <a href="/timeline/">Timeline</a> · <a href="/feedback/">Feedback</a> · <a href="/privacy/" aria-current="page">Privacy</a> · Planning phase.</p>
+      <p>The iSquared Project · <a href="/">isquared.dev</a> · <a href="/timeline/">Timeline</a> · <a href="/feedback/">Feedback</a> · <a href="/privacy/" aria-current="page">Privacy</a> · <a class="support-link" href="https://ko-fi.com/isquared" target="_blank" rel="noopener noreferrer">Support i²</a> · Planning phase.</p>
     </div>
   </footer>
 </body>
