@@ -7,6 +7,7 @@ Source for [isquared.dev](https://isquared.dev), the static site of The iSquared
 - `index.html` — the home page (styles are inline)
 - `timeline/index.html` — the project timeline, served at `/timeline/`
 - `feedback/index.html` — the prototype usability survey, about 3 minutes, served at `/feedback/`
+- `privacy/index.html` — the privacy policy, served at `/privacy/`
 - `img/infie.webp` — Infie artwork referenced by the home page
 - `prototype/` — the built static i² IDE prototype, served at `/prototype/`
 - `prototype/BUILD-INFO.md` — the source commit this `prototype/` folder was built from
@@ -21,7 +22,7 @@ From this directory:
 npx serve
 ```
 
-Then open `/`, `/timeline/`, `/feedback/`, and `/prototype/`.
+Then open `/`, `/timeline/`, `/feedback/`, `/privacy/`, and `/prototype/`.
 
 ## Deployment
 
@@ -32,6 +33,7 @@ Upload these into `httpdocs`, so they sit at the site root:
 - `index.html`
 - `timeline/`
 - `feedback/`
+- `privacy/`
 - `img/`
 - `prototype/`
 
