@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="How i² (The iSquared Project) handles information on isquared.dev, the web prototype, and iSquared Quest Preview. We will never sell user data.">
+  <title>Privacy · The iSquared Project</title>
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="%23abefa3"/><path d="M9.2 20c0-3.15 2.35-5.7 5.25-5.7 2.15 0 3.55 1.2 5.55 4.1 2-2.9 3.4-4.1 5.55-4.1 2.9 0 5.25 2.55 5.25 5.7s-2.35 5.7-5.25 5.7c-2.15 0-3.55-1.2-5.55-4.1-2 2.9-3.4 4.1-5.55 4.1-2.9 0-5.25-2.55-5.25-5.7z" fill="none" stroke="%230a0814" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --i2-font-ui: "Rounded Mplus 1c", "M PLUS Rounded 1c", system-ui, sans-serif;
+      --i2-font-display: "Space Grotesk", system-ui, sans-serif;
+      --i2-radius: 0.625rem;
+      --i2-radius-sm: calc(var(--i2-radius) - 4px);
+      --i2-radius-pill: 999px;
+      --i2-wordmark-tracking: -0.03em;
+      --i2-mint: #abefa3;
+      --i2-mint-ink: #0a0814;
+      --i2-black: #000000;
+      --i2-text: #e0e0e0;
+      --i2-text-muted: #c5c5c5;
+      --i2-secondary: #7b9ab5;
+      --i2-white: #ffffff;
+      --infie-silver: #cbd5e1;
+      --color-bg: var(--i2-black);
+      --color-text: var(--i2-text);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--i2-font-ui);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--color-text);
+      background:
+        radial-gradient(ellipse 70% 42% at 8% -8%, rgba(171, 239, 163, 0.10), transparent 58%),
+        radial-gradient(ellipse 50% 36% at 100% 8%, rgba(11, 19, 29, 0.9), transparent 60%),
+        var(--color-bg);
+      min-height: 100vh;
+    }
+
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: -3.5rem;
+      background: var(--i2-mint);
+      color: var(--i2-mint-ink);
+      font-weight: 700;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--i2-radius-sm);
+      z-index: 20;
+      text-decoration: none;
+    }
+    .skip:focus { top: 0.75rem; }
+
+    a {
+      color: var(--i2-mint);
+      text-underline-offset: 0.18em;
+      overflow-wrap: anywhere;
+    }
+    a:hover { color: #c6f6bf; }
+    a:focus-visible, .skip:focus-visible {
+      outline: 2px solid var(--i2-mint);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(60rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+    }
+    .prose { max-width: 42rem; }
+
+    header { padding: 1.25rem 0 0.35rem; }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .logo { display: flex; align-items: center; gap: 0.9rem; }
+    .i2-mark { display: flex; align-items: center; gap: 0.55rem; }
+    .i2-tile {
+      width: 2.5rem;
+      height: 2.5rem;
+      flex: 0 0 2.5rem;
+      display: block;
+    }
+    .i2-tile svg { width: 100%; height: 100%; display: block; }
+    .wordmark {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 1.7rem;
+      letter-spacing: var(--i2-wordmark-tracking);
+      color: var(--i2-white);
+      line-height: 1;
+    }
+    .org-name {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
+      padding-left: 0.9rem;
+      border-left: 1px solid rgba(123, 154, 181, 0.35);
+    }
+    .org-name strong {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      color: var(--i2-text);
+    }
+    .back {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    main { padding: 0.85rem 0 2rem; }
+    h1, h2, h3 {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--i2-white);
+    }
+    h1 {
+      font-size: clamp(2rem, 4.6vw, 2.7rem);
+      margin: 0.4rem 0 0.75rem;
+    }
+    h2 {
+      font-size: 1.3rem;
+      margin: 2rem 0 0.6rem;
+    }
+    h3 {
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+      margin: 1.25rem 0 0.35rem;
+    }
+    p { margin: 0 0 1rem; }
+    .lede { font-size: 1.06rem; color: var(--i2-text); }
+    .muted { color: var(--i2-text-muted); }
+    ul { margin: 0 0 1rem; padding-left: 1.15rem; }
+    li { margin: 0 0 0.45rem; }
+    li:last-child { margin-bottom: 0; }
+
+    .promise {
+      background: rgba(15, 15, 20, 0.72);
+      border: 1px solid rgba(171, 239, 163, 0.22);
+      border-left: 4px solid var(--i2-mint);
+      border-radius: var(--i2-radius);
+      padding: 0.95rem 1.1rem;
+      margin: 0 0 0.25rem;
+    }
+    .promise p {
+      margin: 0;
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: clamp(1.15rem, 2.4vw, 1.35rem);
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      color: var(--i2-white);
+    }
+
+    .tbd {
+      margin: 0.35rem 0 1rem;
+      padding: 0.85rem 1rem 0.15rem;
+      border-radius: var(--i2-radius);
+      border: 1px dashed var(--infie-silver);
+      background: rgba(203, 213, 225, 0.06);
+    }
+    .tbd .label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--infie-silver);
+      margin-bottom: 0.35rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(224, 224, 224, 0.08);
+      padding: 1rem 0 1.4rem;
+      color: var(--i2-secondary);
+      font-size: 0.85rem;
+    }
+    footer p { margin: 0; }
+    footer [aria-current="page"] {
+      color: var(--i2-text);
+      text-decoration: none;
+    }
+
+    @media (max-width: 720px) {
+      .org-name { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <div class="logo">
+        <span class="i2-mark">
+          <span class="i2-tile" aria-hidden="true">
+            <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <rect width="40" height="40" rx="12" fill="#abefa3"/>
+              <path d="M9.2 20c0-3.15 2.35-5.7 5.25-5.7 2.15 0 3.55 1.2 5.55 4.1 2-2.9 3.4-4.1 5.55-4.1 2.9 0 5.25 2.55 5.25 5.7s-2.35 5.7-5.25 5.7c-2.15 0-3.55-1.2-5.55-4.1-2 2.9-3.4 4.1-5.55 4.1-2.9 0-5.25-2.55-5.25-5.7z" fill="none" stroke="#0a0814" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="wordmark">i²</span>
+        </span>
+        <span class="org-name">
+          <strong>The iSquared Project</strong>
+        </span>
+      </div>
+      <a class="back" href="/">← Home</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <article class="prose">
+        <h1>Privacy</h1>
+        <p class="lede">This policy covers <a href="/">isquared.dev</a>, the i² web prototype, and iSquared Quest Preview. i² (The iSquared Project) is an unincorporated project.</p>
+        <p class="muted">Effective <time datetime="2026-12-17">December 17, 2026</time>. Last updated the same day.</p>
+
+        <aside class="promise">
+          <p>i² will never, ever sell user data.</p>
+        </aside>
+
+        <h2 id="scope">What this covers</h2>
+        <p>This page is the privacy policy for these three surfaces:</p>
+        <ul>
+          <li><strong>isquared.dev</strong>, this website.</li>
+          <li><strong>The i² web prototype</strong> at <a href="/prototype/">isquared.dev/prototype/</a>.</li>
+          <li><strong>iSquared Quest Preview</strong>, the Meta Quest companion, in Early Access.</li>
+        </ul>
+        <p>Sites we link to, including GitHub and Meta, have their own policies. This page speaks only for i² (The iSquared Project).</p>
+
+        <h2 id="collect">What we collect, and what we don't</h2>
+        <h3>Website and feedback</h3>
+        <p>On the website, we collect basic server and technical logs, and anything you choose to send us.</p>
+        <p>Server logs are the ordinary record a host keeps when a browser asks for a page: the time, the page, the browser string, and the network address the request came from. We use them to keep the site up and to notice abuse.</p>
+        <p>You can also send us information on purpose. That includes the feedback survey at <a href="/feedback/">/feedback/</a>, feedback the web prototype sends to the same inbox, and email to <a href="mailto:office@isquared.dev">office@isquared.dev</a>. We receive what you typed, including your name or email if you included them. We read it to improve i² and to reply when you asked us to.</p>
+        <p>The website does not ask you to create an account. It does not set advertising cookies, and it does not buy information about you.</p>
+
+        <h3>iSquared Quest Preview (Early Access)</h3>
+        <p>iSquared Quest Preview is an offline-capable preview. It has no i² account, it shows no ads, and it does not need the internet.</p>
+        <p>While you use it that way, the preview does not send i² your play or usage data. Meta's platform policies govern what Meta collects on the Meta side, including the store and device analytics. i² does not control that.</p>
+
+        <h2 id="telemetry">Bug tracking, diagnostics, and model improvement</h2>
+        <p>We collect telemetry for bug tracking, diagnostics, and improving our models. We use it for those purposes, and we share it with the service providers who process it for those purposes. This page is where we say so.</p>
+        <p>iSquared Quest Preview (Early Access) does not upload that telemetry. It does not need the internet, as the section above describes. Meta-side store and device analytics stay under Meta's policies.</p>
+        <p>Opting out of model-improvement data collection depends on your paid plan tier.</p>
+        <aside class="tbd">
+          <span class="label">Placeholder · TBD</span>
+          <p>Exact tier details are not final. Paid plans have not launched, so this page does not yet name the tiers, which tiers can turn off model-improvement collection, how that opt-out works, or how long model-improvement data is kept. David will replace this note when plans launch.</p>
+        </aside>
+
+        <h2 id="providers">Service providers</h2>
+        <p>We share data only with the providers needed to run the service:</p>
+        <ul>
+          <li><strong>Infrastructure and hosting</strong>, which serve isquared.dev and hold the server logs.</li>
+          <li><strong>Form delivery.</strong> The feedback survey is sent through FormSubmit, which emails it to office@isquared.dev.</li>
+          <li><strong>Diagnostics</strong>, which process telemetry for bug tracking, diagnostics, and model improvement.</li>
+        </ul>
+        <p>That is the list. We never sell user data to advertisers or data brokers, and we do not give them data so they can sell it.</p>
+
+        <h2 id="retention">How long we keep data</h2>
+        <p>You can ask for access or deletion at any time. Email <a href="mailto:office@isquared.dev">office@isquared.dev</a>. Ask what we have about you, ask for a copy, or ask us to delete it. We will delete what we hold. If a provider still has a copy they keep for us, we will ask them to delete it too.</p>
+        <ul>
+          <li><strong>Server and technical logs.</strong> Kept so we can run and protect the site, then deleted when the host rotates its logs. We do not keep a second copy for advertising. A log line lasts as long as the host keeps it. If you ask, we will tell you what is still there.</li>
+          <li><strong>Feedback and email.</strong> Kept so we can read your message, reply, and improve i². Deleted when you ask, and deleted when we no longer need it for that.</li>
+          <li><strong>Bug and diagnostics telemetry.</strong> Kept while we are fixing the problem it describes, then deleted.</li>
+          <li><strong>Model-improvement data.</strong> How long we keep it, and who can opt out, depends on the paid plan tier. Exact retention by tier is the same placeholder above: TBD until plans launch.</li>
+        </ul>
+        <p>If we have to keep a specific record for security, such as a note of abuse, we will tell you what we kept and why, and we will delete it when that reason is gone.</p>
+
+        <h2 id="children">Children</h2>
+        <p>i² is intended for ages 13 and up. isquared.dev, the web prototype, and iSquared Quest Preview are not directed at children under 13. We do not knowingly collect data from children under 13.</p>
+        <p>If you are under 13, please do not send us information. If you are a parent or guardian and you believe a child under 13 has sent us information, email <a href="mailto:office@isquared.dev">office@isquared.dev</a> and we will delete it.</p>
+
+        <h2 id="updates">Updates and contact</h2>
+        <p>When this policy changes, we post the new version on this page and change the date at the top. The version on this page is the one that applies. We will update this page before a change that uses information we already have in a new way.</p>
+        <p>The privacy contact is <a href="mailto:office@isquared.dev">office@isquared.dev</a>. Write there for privacy questions, and to ask for access or deletion.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>The iSquared Project · <a href="/">isquared.dev</a> · <a href="/timeline/">Timeline</a> · <a href="/feedback/">Feedback</a> · <a href="/privacy/" aria-current="page">Privacy</a> · Planning phase.</p>
+    </div>
+  </footer>
+</body>
+</html>
