@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "status": "pending_live_sync",
+  "liveSyncBegins": "2027-01-01",
+  "source": null,
+  "syncedAt": null,
+  "currency": "USD",
+  "accounts": [],
+  "transactions": [],
+  "totals": null,
+  "publicNote": "Launching January 2027. The live ledger connects once the first Mercury sync runs. This snapshot is a placeholder for a pending Mercury API connection. It is not a live balance, and it does not contain mock transactions."
+}
