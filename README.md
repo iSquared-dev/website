@@ -8,9 +8,12 @@ Source for [isquared.dev](https://isquared.dev), the static site of The iSquared
 - `timeline/index.html` — the project timeline, served at `/timeline/`
 - `feedback/index.html` — the prototype usability survey, about 3 minutes, served at `/feedback/`
 - `privacy/index.html` — the privacy policy, served at `/privacy/`
+- `transparency/index.html` — public finances, served at `/transparency/`
+- `data/finances.json` — the public ledger snapshot the transparency page reads
 - `img/infie.webp` — Infie artwork referenced by the home page
 - `prototype/` — the built static i² IDE prototype, served at `/prototype/`
 - `prototype/BUILD-INFO.md` — the source commit this `prototype/` folder was built from
+- `scripts/sync-mercury.mjs` — writes a redacted Mercury snapshot; not part of the public site
 
 The built prototype already links **Send feedback** to `https://isquared.dev/feedback/`, in the header and at the end of the Meet Infie tour. Its end-of-session form does not open this page. That form posts on its own to the same inbox with the subject `[i² Feedback] Session completion`. This repository does not change that app.
 
@@ -22,7 +25,7 @@ From this directory:
 npx serve
 ```
 
-Then open `/`, `/timeline/`, `/feedback/`, `/privacy/`, and `/prototype/`.
+Then open `/`, `/timeline/`, `/feedback/`, `/privacy/`, `/transparency/`, and `/prototype/`.
 
 ## Deployment
 
@@ -38,6 +41,30 @@ Upload these into `httpdocs`, so they sit at the site root:
 - `prototype/`
 
 Leave `README.md` and `.gitignore` out of `httpdocs`. They are not part of the site.
+
+`transparency/` and `data/` ship when `main` deploys.
+
+## Mercury ledger sync
+
+`/transparency/` reads `data/finances.json`. Until the first live sync, that file stays in a pending January 2027 state, with no invented balances or mock transactions.
+
+To turn live syncing on:
+
+1. In the dedicated iSquared Mercury account, create a **read-only** API token.
+2. In this GitHub repository, add that token as the Actions secret `MERCURY_API_TOKEN`.
+3. Optional: set the Actions variable `MERCURY_ACCOUNT_ID` to the dedicated account UUID if the Mercury organization has more than one account.
+4. Run the **Sync Mercury ledger** workflow, or wait for the daily schedule.
+
+The workflow calls `scripts/sync-mercury.mjs`, writes a public snapshot, and commits `data/finances.json` when it changes. The snapshot omits the token, full account numbers, and routing numbers. After a snapshot commit lands on `main`, Plesk Git deploys it to `/httpdocs`.
+
+Local dry run, from this directory:
+
+```bash
+MERCURY_API_TOKEN=... node scripts/sync-mercury.mjs
+node --test scripts/sync-mercury.test.mjs
+```
+
+Never commit the token, and never put it in site HTML or JavaScript.
 
 Keep `prototype/` as its own folder. The app must be served at `https://isquared.dev/prototype/`, with scripts and styles loading from `/prototype/assets/`. Do not copy the files inside `prototype/` onto the `httpdocs` root.
 
