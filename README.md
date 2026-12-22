@@ -37,12 +37,12 @@ Upload these into `httpdocs`, so they sit at the site root:
 - `timeline/`
 - `feedback/`
 - `privacy/`
-- `transparency/`
-- `data/`
 - `img/`
 - `prototype/`
 
-Leave `README.md`, `.gitignore`, `scripts/`, and `.github/` out of `httpdocs`. They are not part of the site.
+Leave `README.md` and `.gitignore` out of `httpdocs`. They are not part of the site.
+
+`transparency/` and `data/` ship when `main` deploys.
 
 ## Mercury ledger sync
 
@@ -55,7 +55,7 @@ To turn live syncing on:
 3. Optional: set the Actions variable `MERCURY_ACCOUNT_ID` to the dedicated account UUID if the Mercury organization has more than one account.
 4. Run the **Sync Mercury ledger** workflow, or wait for the daily schedule.
 
-The workflow calls `scripts/sync-mercury.mjs`, writes a public snapshot, and commits `data/finances.json` when it changes. The snapshot omits the token, full account numbers, and routing numbers. After the commit lands on `main`, deploy the updated `data/` folder with the rest of the site.
+The workflow calls `scripts/sync-mercury.mjs`, writes a public snapshot, and commits `data/finances.json` when it changes. The snapshot omits the token, full account numbers, and routing numbers. After a snapshot commit lands on `main`, Plesk Git deploys it to `/httpdocs`.
 
 Local dry run, from this directory:
 
