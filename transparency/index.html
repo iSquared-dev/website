@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="How i² (The iSquared Project) funds its work, what Ko-fi contributions support, and when the public Mercury ledger goes live in January 2027.">
+  <title>Transparency · The iSquared Project</title>
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="%23abefa3"/><path d="M9.2 20c0-3.15 2.35-5.7 5.25-5.7 2.15 0 3.55 1.2 5.55 4.1 2-2.9 3.4-4.1 5.55-4.1 2.9 0 5.25 2.55 5.25 5.7s-2.35 5.7-5.25 5.7c-2.15 0-3.55-1.2-5.55-4.1-2 2.9-3.4 4.1-5.55 4.1-2.9 0-5.25-2.55-5.25-5.7z" fill="none" stroke="%230a0814" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --i2-font-ui: "Rounded Mplus 1c", "M PLUS Rounded 1c", system-ui, sans-serif;
+      --i2-font-display: "Space Grotesk", system-ui, sans-serif;
+      --i2-radius: 0.625rem;
+      --i2-radius-sm: calc(var(--i2-radius) - 4px);
+      --i2-radius-xl: calc(var(--i2-radius) + 4px);
+      --i2-radius-pill: 999px;
+      --i2-wordmark-tracking: -0.03em;
+      --i2-mint: #abefa3;
+      --i2-mint-ink: #0a0814;
+      --i2-black: #000000;
+      --i2-navy: #0b131d;
+      --i2-text: #e0e0e0;
+      --i2-text-muted: #c5c5c5;
+      --i2-secondary: #7b9ab5;
+      --i2-white: #ffffff;
+      --infie-teal: #2dd4bf;
+      --infie-silver: #cbd5e1;
+      --color-bg: var(--i2-black);
+      --color-text: var(--i2-text);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--i2-font-ui);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--color-text);
+      background:
+        radial-gradient(ellipse 70% 42% at 8% -8%, rgba(171, 239, 163, 0.10), transparent 58%),
+        radial-gradient(ellipse 50% 36% at 100% 8%, rgba(11, 19, 29, 0.9), transparent 60%),
+        var(--color-bg);
+      min-height: 100vh;
+    }
+
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: -3.5rem;
+      background: var(--i2-mint);
+      color: var(--i2-mint-ink);
+      font-weight: 700;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--i2-radius-sm);
+      z-index: 20;
+      text-decoration: none;
+    }
+    .skip:focus { top: 0.75rem; }
+
+    a {
+      color: var(--i2-mint);
+      text-underline-offset: 0.18em;
+      overflow-wrap: anywhere;
+    }
+    a:hover { color: #c6f6bf; }
+    a:focus-visible, .skip:focus-visible, .plan-cta:focus-visible {
+      outline: 2px solid var(--i2-mint);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(60rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+    }
+    .prose { max-width: 42rem; }
+
+    header { padding: 1.25rem 0 0.35rem; }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .logo { display: flex; align-items: center; gap: 0.9rem; }
+    .i2-mark { display: flex; align-items: center; gap: 0.55rem; }
+    .i2-tile {
+      width: 2.5rem;
+      height: 2.5rem;
+      flex: 0 0 2.5rem;
+      display: block;
+    }
+    .i2-tile svg { width: 100%; height: 100%; display: block; }
+    .wordmark {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 1.7rem;
+      letter-spacing: var(--i2-wordmark-tracking);
+      color: var(--i2-white);
+      line-height: 1;
+    }
+    .org-name {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
+      padding-left: 0.9rem;
+      border-left: 1px solid rgba(123, 154, 181, 0.35);
+    }
+    .org-name strong {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      color: var(--i2-text);
+    }
+    .back {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+    .bar-end {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.55rem;
+      margin-left: auto;
+      flex: 0 0 auto;
+    }
+    .support {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      background: var(--i2-mint);
+      color: var(--i2-mint-ink);
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      text-decoration: none;
+      border-radius: var(--i2-radius);
+      padding: 0.4rem 0.72rem;
+    }
+    .support:hover { color: var(--i2-mint-ink); background: #c6f6bf; }
+    footer .support-link { white-space: nowrap; }
+
+    main { padding: 0.85rem 0 2rem; }
+    h1, h2, h3 {
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--i2-white);
+    }
+    h1 {
+      font-size: clamp(2rem, 4.6vw, 2.7rem);
+      margin: 0.4rem 0 0.75rem;
+    }
+    h2 {
+      font-size: 1.3rem;
+      margin: 2rem 0 0.6rem;
+    }
+    h3 {
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+      margin: 1.25rem 0 0.35rem;
+    }
+    p { margin: 0 0 1rem; }
+    .lede { font-size: 1.06rem; color: var(--i2-text); }
+    .muted { color: var(--i2-text-muted); }
+    ul { margin: 0 0 1rem; padding-left: 1.15rem; }
+    li { margin: 0 0 0.45rem; }
+    li:last-child { margin-bottom: 0; }
+
+    .promise {
+      background: rgba(15, 15, 20, 0.72);
+      border: 1px solid rgba(171, 239, 163, 0.22);
+      border-left: 4px solid var(--i2-mint);
+      border-radius: var(--i2-radius);
+      padding: 0.95rem 1.1rem;
+      margin: 0 0 0.25rem;
+    }
+    .promise p {
+      margin: 0;
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      color: var(--i2-white);
+    }
+
+    .ledger {
+      margin: 1.15rem 0 0.4rem;
+      background: rgba(15, 15, 20, 0.72);
+      border: 1px solid rgba(224, 224, 224, 0.08);
+      border-radius: var(--i2-radius-xl);
+      padding: 1.05rem 1.15rem 1.15rem;
+    }
+    .ledger-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .ledger-head h2 { margin: 0; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--i2-navy);
+      background: var(--infie-silver);
+      border-radius: var(--i2-radius-pill);
+      padding: 0.18rem 0.55rem;
+    }
+    .status-pill.live {
+      color: var(--i2-mint-ink);
+      background: var(--i2-mint);
+    }
+    .pending {
+      margin: 0;
+      padding: 0.9rem 1rem;
+      border-radius: var(--i2-radius);
+      border: 1px dashed var(--infie-silver);
+      background: rgba(203, 213, 225, 0.06);
+    }
+    .pending .label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--infie-silver);
+      margin-bottom: 0.35rem;
+    }
+    .pending p { margin: 0; color: var(--i2-text); }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin: 0 0 1rem;
+    }
+    .metric {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(224, 224, 224, 0.08);
+      border-radius: var(--i2-radius);
+      padding: 0.75rem 0.85rem 0.8rem;
+    }
+    .metric span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--i2-secondary);
+      margin-bottom: 0.2rem;
+    }
+    .metric strong {
+      font-family: var(--i2-font-display);
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+      color: var(--i2-white);
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.45rem;
+      border-top: 1px solid rgba(224, 224, 224, 0.08);
+      vertical-align: top;
+    }
+    th {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--i2-secondary);
+      font-weight: 700;
+    }
+    td.amount, th.amount { text-align: right; white-space: nowrap; }
+    .in { color: var(--i2-mint); }
+    .out { color: var(--infie-teal); }
+    .empty-live {
+      margin: 0;
+      color: var(--i2-text-muted);
+    }
+    .sync-meta {
+      margin: 0.85rem 0 0;
+      color: var(--i2-text-muted);
+      font-size: 0.88rem;
+    }
+    code {
+      font-size: 0.9em;
+      color: var(--infie-silver);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.1rem;
+      margin: 0.35rem 0 0.4rem;
+    }
+    .plan-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--i2-mint);
+      color: var(--i2-mint-ink);
+      font-family: var(--i2-font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      border-radius: var(--i2-radius);
+      padding: 0.6rem 0.95rem;
+    }
+    .plan-cta:hover { color: var(--i2-mint-ink); background: #c6f6bf; }
+    .plan-cta.secondary {
+      background: transparent;
+      color: var(--i2-mint);
+      border: 1px solid rgba(171, 239, 163, 0.45);
+    }
+    .plan-cta.secondary:hover {
+      color: var(--i2-mint-ink);
+      background: #c6f6bf;
+      border-color: #c6f6bf;
+    }
+
+    footer {
+      border-top: 1px solid rgba(224, 224, 224, 0.08);
+      padding: 1rem 0 1.4rem;
+      color: var(--i2-secondary);
+      font-size: 0.85rem;
+    }
+    footer p { margin: 0; }
+    footer [aria-current="page"] {
+      color: var(--i2-text);
+      text-decoration: none;
+    }
+
+    @media (max-width: 720px) {
+      .org-name { display: none; }
+      .bar { flex-wrap: nowrap; gap: 0.5rem; }
+      header .wrap, .wrap { width: min(60rem, calc(100% - 1.25rem)); }
+      .back { font-size: 0.88rem; }
+      .support { font-size: 0.78rem; padding: 0.3rem 0.55rem; }
+      .metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <div class="logo">
+        <span class="i2-mark">
+          <span class="i2-tile" aria-hidden="true">
+            <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <rect width="40" height="40" rx="12" fill="#abefa3"/>
+              <path d="M9.2 20c0-3.15 2.35-5.7 5.25-5.7 2.15 0 3.55 1.2 5.55 4.1 2-2.9 3.4-4.1 5.55-4.1 2.9 0 5.25 2.55 5.25 5.7s-2.35 5.7-5.25 5.7c-2.15 0-3.55-1.2-5.55-4.1-2 2.9-3.4 4.1-5.55 4.1-2.9 0-5.25-2.55-5.25-5.7z" fill="none" stroke="#0a0814" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="wordmark">i²</span>
+        </span>
+        <span class="org-name">
+          <strong>The iSquared Project</strong>
+        </span>
+      </div>
+      <div class="bar-end">
+        <a class="back" href="/">← Home</a>
+        <a class="support" href="https://ko-fi.com/isquared" target="_blank" rel="noopener noreferrer">Support i²</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <article class="prose">
+        <h1>Transparency</h1>
+        <p class="lede">i² (The iSquared Project) is building in public, including how the work is paid for. This page explains who has funded development so far, where project money will live starting January 2027, and what a Ko-fi contribution does.</p>
+        <p class="muted">Last updated <time datetime="2026-12-21">December 21, 2026</time>.</p>
+
+        <aside class="promise">
+          <p>Contributions via <a href="https://ko-fi.com/isquared" target="_blank" rel="noopener noreferrer">Ko-fi</a> support independent open-source development and are not tax-deductible.</p>
+        </aside>
+
+        <h2 id="status">Where i² stands</h2>
+        <p>i² is an independent open-source project led by its founder. It is not a registered nonprofit, and it does not have 501(c)(3) status. Tips, memberships, and other payments through Ko-fi are support for the work. They are not charitable donations, and they are not tax-deductible.</p>
+
+        <h2 id="before-2027">Before 2027</h2>
+        <p>All pre-2027 development was funded out of founder David (D.J.) Grimsley’s personal accounts. Hosting, tools, and the rest of that early work came from those personal funds.</p>
+        <p>Ongoing personal AI tokens and compute used by the founder are treated as founder contributions. They are not recorded as project cash expenses.</p>
+
+        <h2 id="from-2027">Starting January 2027</h2>
+        <p>Starting January 2027, The iSquared Project publishes project funds from its dedicated iSquared Mercury account. Ko-fi and Stripe payouts flow directly into that account. The aim is open-book public visibility: balances and posted activity from that dedicated account, published on this page.</p>
+        <p>The public ledger stays empty until the first Mercury sync runs. This page does not invent balances, dollar figures, or sample transactions.</p>
+      </article>
+
+      <section class="ledger" aria-labelledby="ledger-heading">
+        <div class="ledger-head">
+          <h2 id="ledger-heading">Public ledger</h2>
+          <span class="status-pill" id="ledger-status">Pending live sync</span>
+        </div>
+
+        <div id="ledger-pending" class="pending">
+          <span class="label">Launching January 2027</span>
+          <p>Live ledger connects once the first Mercury sync runs. The figures on this page stay unpublished until that sync writes a real snapshot. This is a pending live Mercury API connection, with no mock transactions.</p>
+        </div>
+
+        <div id="ledger-live" hidden>
+          <div class="metrics" id="ledger-metrics"></div>
+          <div class="table-wrap" id="ledger-table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Counterparty</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="amount">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-rows"></tbody>
+            </table>
+          </div>
+          <p class="empty-live" id="ledger-empty" hidden>The dedicated Mercury account is connected. No posted transactions are in this snapshot yet.</p>
+          <p class="sync-meta" id="ledger-meta"></p>
+        </div>
+      </section>
+
+      <article class="prose">
+        <h2 id="publish">What this page publishes</h2>
+        <p>When live sync is on, the snapshot includes account names, the last four digits of each published account, current and available balances, and posted transactions from January 1, 2027 onward. Full account numbers, routing numbers, and the Mercury API token stay off this site.</p>
+        <p>The snapshot is a static file, <a href="/data/finances.json"><code>data/finances.json</code></a>, generated by a scheduled job that uses a read-only Mercury token stored as a repository secret. The browser never sees that token.</p>
+
+        <h2 id="support">Support the work</h2>
+        <p>If you want to help, the public plan lives on GitHub, and Ko-fi is the current way to chip in. Contributions via Ko-fi support independent open-source development and are not tax-deductible.</p>
+        <div class="cta-row">
+          <a class="plan-cta" href="https://ko-fi.com/isquared" target="_blank" rel="noopener noreferrer">Support i² on Ko-fi</a>
+          <a class="plan-cta secondary" href="https://github.com/iSquared-dev/roadmap">Read the GitHub roadmap</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>The iSquared Project · <a href="/">isquared.dev</a> · <a href="/timeline/">Timeline</a> · <a href="/feedback/">Feedback</a> · <a href="/privacy/">Privacy</a> · <a href="/transparency/" aria-current="page">Transparency</a> · <a class="support-link" href="https://ko-fi.com/isquared" target="_blank" rel="noopener noreferrer">Support i²</a> · Planning phase.</p>
+    </div>
+  </footer>
+
+  <script>
+    const pendingEl = document.getElementById("ledger-pending");
+    const liveEl = document.getElementById("ledger-live");
+    const statusEl = document.getElementById("ledger-status");
+    const metricsEl = document.getElementById("ledger-metrics");
+    const rowsEl = document.getElementById("ledger-rows");
+    const emptyEl = document.getElementById("ledger-empty");
+    const metaEl = document.getElementById("ledger-meta");
+
+    function money(value) {
+      const amount = Number(value);
+      if (!Number.isFinite(amount)) return "—";
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount);
+    }
+
+    function formatDate(value) {
+      if (!value) return "—";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return String(value).slice(0, 10);
+      return date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+    }
+
+    function metric(label, value) {
+      const wrap = document.createElement("div");
+      wrap.className = "metric";
+      const caption = document.createElement("span");
+      caption.textContent = label;
+      const figure = document.createElement("strong");
+      figure.textContent = value;
+      wrap.append(caption, figure);
+      return wrap;
+    }
+
+    function renderLive(snapshot) {
+      pendingEl.hidden = true;
+      liveEl.hidden = false;
+      statusEl.textContent = "Live Mercury snapshot";
+      statusEl.classList.add("live");
+
+      const totals = snapshot.totals || {};
+      metricsEl.replaceChildren(
+        metric("Current balance", money(totals.currentBalance)),
+        metric("Available balance", money(totals.availableBalance)),
+        metric("Posted transactions", String(totals.transactionCount ?? (snapshot.transactions || []).length)),
+      );
+
+      const rows = Array.isArray(snapshot.transactions) ? snapshot.transactions : [];
+      rowsEl.replaceChildren();
+      emptyEl.hidden = rows.length > 0;
+      document.getElementById("ledger-table").hidden = rows.length === 0;
+
+      for (const tx of rows) {
+        const tr = document.createElement("tr");
+        const date = document.createElement("td");
+        date.textContent = formatDate(tx.postedAt || tx.createdAt);
+        const name = document.createElement("td");
+        name.textContent = tx.counterpartyName || tx.description || "Mercury transaction";
+        const status = document.createElement("td");
+        status.textContent = tx.status || "—";
+        const amount = document.createElement("td");
+        amount.className = "amount " + ((Number(tx.amount) || 0) < 0 ? "out" : "in");
+        amount.textContent = money(tx.amount);
+        tr.append(date, name, status, amount);
+        rowsEl.append(tr);
+      }
+
+      const synced = snapshot.syncedAt ? formatDate(snapshot.syncedAt) : "an unknown time";
+      metaEl.textContent = "Last Mercury sync: " + synced + ". Account numbers and API credentials are omitted from this public file.";
+    }
+
+    fetch("/data/finances.json", { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error("snapshot missing");
+        return response.json();
+      })
+      .then((snapshot) => {
+        if (snapshot && snapshot.status === "live") renderLive(snapshot);
+      })
+      .catch(() => {
+        /* Keep the honest pending state already in the HTML. */
+      });
+  </script>
+</body>
+</html>

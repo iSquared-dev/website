@@ -1,0 +1,54 @@
+name: Sync Mercury ledger
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 12:15 UTC daily. Harmless until MERCURY_API_TOKEN is added.
+    - cron: "15 12 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Use Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Skip until the read-only Mercury token exists
+        id: token
+        env:
+          MERCURY_API_TOKEN: ${{ secrets.MERCURY_API_TOKEN }}
+        run: |
+          if [ -z "$MERCURY_API_TOKEN" ]; then
+            echo "MERCURY_API_TOKEN is not set. Leaving data/finances.json unchanged."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Write a redacted public snapshot
+        if: steps.token.outputs.ready == 'true'
+        env:
+          MERCURY_API_TOKEN: ${{ secrets.MERCURY_API_TOKEN }}
+          MERCURY_ACCOUNT_ID: ${{ vars.MERCURY_ACCOUNT_ID }}
+        run: node scripts/sync-mercury.mjs
+
+      - name: Commit the snapshot when it changed
+        if: steps.token.outputs.ready == 'true'
+        run: |
+          if git diff --quiet -- data/finances.json; then
+            echo "Snapshot already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/finances.json
+          git commit -m "Update the public Mercury finances snapshot."
+          git push
